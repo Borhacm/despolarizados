@@ -18,7 +18,18 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { snippet } from "@/lib/snippet";
 
-export const dynamic = "force-dynamic";
+/**
+ * ISR: la página se genera la primera vez que se pide y Vercel la sirve desde caché,
+ * regenerándola en segundo plano como mucho cada 5 minutos (la ingesta va cada 30).
+ * Antes era force-dynamic con 60 s de CDN: cada visita de un rastreador a una de las
+ * miles de historias generaba la página entera (Fast Origin Transfer del plan Hobby).
+ */
+export const revalidate = 300;
+
+/** Ninguna historia se genera en el build; todas bajo demanda y luego en caché. */
+export async function generateStaticParams() {
+  return [];
+}
 
 type PageProps = { params: Promise<{ id: string }> };
 

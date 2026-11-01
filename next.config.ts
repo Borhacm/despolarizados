@@ -13,25 +13,28 @@ const nextConfig: NextConfig = {
    * dominio propio. `/api/` queda fuera para no romper crons ni webhooks.
    */
   /**
-   * Caché en la CDN de Vercel para páginas públicas (Next reescribe Cache-Control en
-   * páginas dinámicas, pero no esta cabecera). Ninguna de estas rutas lee la sesión.
+   * Caché en la CDN de Vercel para la portada (Next reescribe Cache-Control en páginas
+   * dinámicas, pero no esta cabecera). Es dinámica por los filtros (?page, ?orden…):
+   * cada combinación se guarda 5 minutos y se sirve antigua mientras se regenera.
+   * Historias, Ángulo muerto y Medios son ISR y no necesitan esta cabecera.
    */
   async headers() {
     const cdn = [
       {
         key: "Vercel-CDN-Cache-Control",
-        value: "public, s-maxage=60, stale-while-revalidate=60",
+        value: "public, s-maxage=300, stale-while-revalidate=3600",
       },
     ];
-    // Imágenes para compartir: generarlas cuesta ~3 s; una hora de caché basta.
+    // Imágenes para compartir: generarlas cuesta ~3 s y pesan más que la página; casi no
+    // cambian, así que un día de caché y una semana sirviendo la antigua mientras se regenera.
     const images = [
       {
         key: "Vercel-CDN-Cache-Control",
-        value: "public, s-maxage=3600, stale-while-revalidate=86400",
+        value: "public, s-maxage=86400, stale-while-revalidate=604800",
       },
     ];
     return [
-      ...["/", "/angulo-muerto", "/medios", "/historia/:id"].map((source) => ({
+      ...["/"].map((source) => ({
         source,
         headers: cdn,
       })),

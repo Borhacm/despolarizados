@@ -1,5 +1,9 @@
 import Link from "next/link";
 
+/**
+ * Enlaces nofollow y sin prefetch: las combinaciones de filtros y páginas son casi infinitas
+ * y no están en caché; los rastreadores no deben recorrerlas (la portada tiene canonical "/").
+ */
 export function PaginationBar({
   page,
   hasMore,
@@ -30,6 +34,8 @@ export function PaginationBar({
       {page > 1 ? (
         <Link
           href={href(page - 1)}
+          rel="nofollow"
+          prefetch={false}
           className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-zinc-200 px-4 py-2 text-sm font-medium text-zinc-800 transition hover:border-emerald-300 hover:bg-emerald-50/80 dark:border-zinc-700 dark:text-zinc-200 dark:hover:border-emerald-800 dark:hover:bg-emerald-950/30"
         >
           ← Anterior
@@ -48,6 +54,8 @@ export function PaginationBar({
       {hasMore ? (
         <Link
           href={href(page + 1)}
+          rel="nofollow"
+          prefetch={false}
           className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-zinc-200 px-4 py-2 text-sm font-medium text-zinc-800 transition hover:border-emerald-300 hover:bg-emerald-50/80 dark:border-zinc-700 dark:text-zinc-200 dark:hover:border-emerald-800 dark:hover:bg-emerald-950/30"
         >
           Siguiente →

@@ -7,7 +7,8 @@ import { createPublicClient } from "@/lib/supabase/public";
 import type { Metadata } from "next";
 import Link from "next/link";
 
-export const dynamic = "force-dynamic";
+/** ISR: servida desde caché y regenerada como mucho cada 5 minutos. */
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "Ángulo muerto",
