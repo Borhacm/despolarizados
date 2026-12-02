@@ -11,7 +11,7 @@ type PageProps = { searchParams: Promise<{ token?: string }> };
 export default async function BajaPage({ searchParams }: PageProps) {
   const { token = "" } = await searchParams;
   return (
-    <main className="mx-auto w-full max-w-md flex-1 px-4 py-16">
+    <main id="main" tabIndex={-1} className="mx-auto w-full max-w-md flex-1 px-4 py-16">
       <h1 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
         Darte de baja del boletín
       </h1>

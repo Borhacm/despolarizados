@@ -20,7 +20,7 @@ const h2 = "mt-12 text-xl font-semibold tracking-tight text-zinc-900 dark:text-z
 const p = "mt-3 leading-relaxed text-zinc-700 dark:text-zinc-300";
 const li = "leading-relaxed text-zinc-700 dark:text-zinc-300";
 const link =
-  "font-medium text-emerald-700 underline decoration-emerald-300/70 underline-offset-2 hover:text-emerald-900 dark:text-emerald-400";
+  "font-medium text-accent-text underline decoration-emerald-300/70 underline-offset-2 hover:text-fg";
 
 export default async function MetodologiaPage() {
   const supabase = createPublicClient();
@@ -44,8 +44,8 @@ export default async function MetodologiaPage() {
         : { mas: "la derecha", menos: "la izquierda", a: nDer, b: nIzq };
 
   return (
-    <main className="mx-auto w-full max-w-3xl flex-1 overflow-x-clip px-4 py-10 sm:px-6">
-      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-700 dark:text-emerald-400">
+    <main id="main" tabIndex={-1} className="mx-auto w-full max-w-3xl flex-1 overflow-x-clip px-4 py-10 sm:px-6">
+      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent-text">
         Cómo funciona
       </p>
       <h1 className="mt-2 text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-4xl">
@@ -125,7 +125,7 @@ export default async function MetodologiaPage() {
       <div className="mt-4 grid gap-6 sm:grid-cols-3">
         {LADOS.map((lado) => (
           <section key={lado}>
-            <h3 className="text-sm font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
+            <h3 className="text-sm font-semibold uppercase tracking-wide text-fg-muted dark:text-zinc-400">
               {lado} ({porLado.get(lado)?.length ?? 0})
             </h3>
             <ul className="mt-2 space-y-1.5 text-sm">
@@ -135,7 +135,7 @@ export default async function MetodologiaPage() {
                     {m.nombre}
                   </Link>
                   {m.ownership ? (
-                    <span className="block text-xs text-zinc-500 dark:text-zinc-400">
+                    <span className="block text-xs text-fg-muted dark:text-zinc-400">
                       {m.ownership}
                     </span>
                   ) : null}

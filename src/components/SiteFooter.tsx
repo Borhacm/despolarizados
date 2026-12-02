@@ -3,7 +3,7 @@ const linkClass =
 
 export function SiteFooter() {
   return (
-    <footer className="mt-auto border-t border-zinc-200 px-4 py-6 text-sm text-zinc-500 dark:border-zinc-800 dark:text-zinc-400">
+    <footer className="mt-auto border-t border-zinc-200 px-4 py-6 text-sm text-fg-muted dark:border-zinc-800 dark:text-zinc-400">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3">
         <p>
           Despolarizados es un proyecto de{" "}

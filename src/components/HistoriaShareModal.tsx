@@ -48,7 +48,7 @@ export function HistoriaShareModal({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[100] flex items-end justify-center bg-zinc-950/55 p-4 pb-[max(1rem,env(safe-area-inset-bottom))] backdrop-blur-[2px] sm:items-center sm:pb-4 dark:bg-black/65"
+      className="fixed inset-0 z-modal flex items-end justify-center bg-zinc-950/55 p-4 pb-[max(1rem,env(safe-area-inset-bottom))] backdrop-blur-[2px] sm:items-center sm:pb-4 dark:bg-black/65"
       role="presentation"
       onClick={onClose}
     >
@@ -70,7 +70,7 @@ export function HistoriaShareModal({
             ref={closeRef}
             type="button"
             onClick={onClose}
-            className="-mr-1 inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-lg p-1.5 text-zinc-500 transition hover:bg-zinc-100 hover:text-zinc-900 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+            className="-mr-1 inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-lg p-1.5 text-fg-muted transition hover:bg-zinc-100 hover:text-zinc-900 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
             aria-label="Cerrar"
           >
             <svg

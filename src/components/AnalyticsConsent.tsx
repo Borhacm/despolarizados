@@ -1,7 +1,9 @@
 "use client";
 
 import Script from "next/script";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
+import { ConsentBanner } from "@bocalma/ds";
+import { openConsentSettings } from "@bocalma/ds/analytics";
 
 /*
  * Google Analytics + banner de cookies. El consentimiento se comparte con bocal.online y
@@ -13,10 +15,7 @@ import { useEffect, useState } from "react";
 
 const GTAG_ID = "G-BJ1YBDGMN9";
 const COOKIE = "bocalma_consent";
-const MAX_AGE = 60 * 60 * 24 * 180;
 const PRIVACY_HREF = "https://www.bocal.online/es/privacy";
-
-type Consent = "granted" | "denied";
 
 declare global {
   interface Window {
@@ -48,39 +47,15 @@ const initScript = `
   window.gtag("config", "${GTAG_ID}");
 `;
 
-function readConsent(): Consent | null {
-  const m = document.cookie.match(new RegExp(`(?:^|; )${COOKIE}=(granted|denied)`));
-  return m ? (m[1] as Consent) : null;
-}
-
-function writeConsent(value: Consent) {
-  const domain = /(^|\.)bocal\.online$/.test(location.hostname) ? "; domain=.bocal.online" : "";
-  document.cookie = `${COOKIE}=${value}; path=/; max-age=${MAX_AGE}; SameSite=Lax; Secure${domain}`;
-}
-
 export function AnalyticsConsent() {
-  const [open, setOpen] = useState(false);
-
+  // Enlaces «Preferencias de cookies» marcados con data-open-consent reabren el banner del DS.
   useEffect(() => {
-    // La cookie solo existe en el navegador: se lee tras el primer pintado.
-    const frame = requestAnimationFrame(() => {
-      if (!readConsent()) setOpen(true);
-    });
     const onClick = (e: MouseEvent) => {
-      if ((e.target as Element | null)?.closest?.("[data-open-consent]")) setOpen(true);
+      if ((e.target as Element | null)?.closest?.("[data-open-consent]")) openConsentSettings();
     };
     document.addEventListener("click", onClick);
-    return () => {
-      cancelAnimationFrame(frame);
-      document.removeEventListener("click", onClick);
-    };
+    return () => document.removeEventListener("click", onClick);
   }, []);
-
-  const decide = (value: Consent) => {
-    writeConsent(value);
-    window.gtag?.("consent", "update", { analytics_storage: value });
-    setOpen(false);
-  };
 
   return (
     <>
@@ -92,39 +67,17 @@ export function AnalyticsConsent() {
         strategy="afterInteractive"
       />
 
-      {open ? (
-        <div
-          role="region"
-          aria-label="Cookies"
-          className="fixed inset-x-0 bottom-0 z-50 border-t border-zinc-200 bg-white/95 px-4 py-4 shadow-lg backdrop-blur dark:border-zinc-800 dark:bg-zinc-950/95"
-        >
-          <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3">
-            <p className="max-w-2xl text-sm text-zinc-700 dark:text-zinc-300">
-              Usamos cookies propias necesarias y, si nos das tu consentimiento, cookies de
-              Google Analytics para entender cómo se usa la web.{" "}
-              <a href={PRIVACY_HREF} className="underline underline-offset-2">
-                Más información
-              </a>
-            </p>
-            <div className="flex gap-2">
-              <button
-                type="button"
-                onClick={() => decide("denied")}
-                className="rounded-full border border-zinc-300 px-4 py-2 text-sm font-semibold text-zinc-700 transition hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-200 dark:hover:bg-zinc-900"
-              >
-                Solo esenciales
-              </button>
-              <button
-                type="button"
-                onClick={() => decide("granted")}
-                className="rounded-full bg-zinc-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-zinc-700 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-white"
-              >
-                Aceptar todas
-              </button>
-            </div>
-          </div>
-        </div>
-      ) : null}
+      <ConsentBanner
+        regionLabel="Cookies"
+        text={
+          <>
+            Usamos cookies propias necesarias y, si nos das tu consentimiento, cookies de Google
+            Analytics para entender cómo se usa la web. <a href={PRIVACY_HREF}>Más información</a>
+          </>
+        }
+        rejectLabel="Solo esenciales"
+        acceptLabel="Aceptar todas"
+      />
     </>
   );
 }

@@ -35,6 +35,7 @@ export function FeedEmailSignup() {
           error?: string;
         };
         if (!res.ok) {
+          track("form_error", { form_id: "newsletter_para_ti", error_type: "server", status: res.status });
           setStatus("err");
           setMessage(data.error || "No se pudo enviar la solicitud.");
           return;
@@ -46,6 +47,7 @@ export function FeedEmailSignup() {
             "Revisa tu correo y abre el enlace para confirmar.",
         );
       } catch {
+        track("form_error", { form_id: "newsletter_para_ti", error_type: "network" });
         setStatus("err");
         setMessage("Error de red. Inténtalo de nuevo.");
       }
@@ -66,7 +68,7 @@ export function FeedEmailSignup() {
           Lo principal es{" "}
           <Link
             href="/login"
-            className="font-semibold text-emerald-700 underline decoration-emerald-300/70 underline-offset-2 hover:text-emerald-900 dark:text-emerald-400"
+            className="font-semibold text-accent-text underline decoration-emerald-300/70 underline-offset-2 hover:text-fg"
           >
             iniciar sesión con un enlace mágico
           </Link>
@@ -87,7 +89,7 @@ export function FeedEmailSignup() {
             <div>
               <label
                 htmlFor="feed-signup-email"
-                className="text-xs font-semibold uppercase tracking-[0.14em] text-zinc-500 dark:text-zinc-400"
+                className="text-xs font-semibold uppercase tracking-[0.14em] text-fg-muted dark:text-zinc-400"
               >
                 Correo electrónico
               </label>
@@ -114,7 +116,7 @@ export function FeedEmailSignup() {
               />
             </div>
             <fieldset>
-              <legend className="text-xs font-semibold uppercase tracking-[0.14em] text-zinc-500 dark:text-zinc-400">
+              <legend className="text-xs font-semibold uppercase tracking-[0.14em] text-fg-muted dark:text-zinc-400">
                 Boletín (opcional al confirmar)
               </legend>
               <div className="mt-2 flex flex-wrap gap-4 text-sm text-zinc-700 dark:text-zinc-300">
@@ -124,7 +126,7 @@ export function FeedEmailSignup() {
                     name="frequency"
                     checked={frequency === "daily"}
                     onChange={() => setFrequency("daily")}
-                    className="border-zinc-300 text-emerald-600 focus:ring-emerald-500"
+                    className="border-zinc-300 text-accent-text focus:ring-emerald-500"
                   />
                   Resumen diario
                 </label>
@@ -134,21 +136,21 @@ export function FeedEmailSignup() {
                     name="frequency"
                     checked={frequency === "weekly"}
                     onChange={() => setFrequency("weekly")}
-                    className="border-zinc-300 text-emerald-600 focus:ring-emerald-500"
+                    className="border-zinc-300 text-accent-text focus:ring-emerald-500"
                   />
                   Resumen semanal
                 </label>
               </div>
             </fieldset>
             {message && status === "err" ? (
-              <p className="text-sm text-red-600 dark:text-red-400" role="alert">
+              <p className="text-sm text-danger-text dark:text-red-400" role="alert">
                 {message}
               </p>
             ) : null}
             <button
               type="submit"
               disabled={status === "loading"}
-              className="min-h-[48px] w-full rounded-xl bg-emerald-600 px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 disabled:opacity-60 dark:bg-emerald-500 dark:hover:bg-emerald-400 sm:w-auto sm:min-w-[12rem]"
+              className="min-h-[48px] w-full rounded-xl bg-accent px-4 py-3 text-sm font-semibold text-accent-fg shadow-sm transition hover:bg-accent-hover disabled:opacity-60 sm:w-auto sm:min-w-[12rem]"
             >
               {status === "loading" ? "Enviando…" : "Enviar enlace al correo"}
             </button>
@@ -157,7 +159,7 @@ export function FeedEmailSignup() {
       </div>
 
       <div className="rounded-2xl border border-zinc-200/90 bg-white/80 p-6 dark:border-zinc-800 dark:bg-zinc-950/50 sm:p-8">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400">
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-fg-muted dark:text-zinc-400">
           Paso 2 · Sin correo (solo este navegador)
         </p>
         <h3 className="mt-2 text-lg font-semibold text-zinc-900 dark:text-zinc-50">

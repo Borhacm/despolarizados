@@ -66,8 +66,8 @@ export function StoryFilters({
   const fieldBase = density === "compact" ? fieldBaseCompact : fieldBaseDefault;
   const labelClass =
     density === "compact"
-      ? "text-[10px] font-semibold uppercase tracking-[0.12em] text-zinc-500 dark:text-zinc-400 sm:text-xs sm:tracking-[0.14em]"
-      : "text-xs font-semibold uppercase tracking-[0.14em] text-zinc-500 dark:text-zinc-400";
+      ? "text-[10px] font-semibold uppercase tracking-[0.12em] text-fg-muted dark:text-zinc-400 sm:text-xs sm:tracking-[0.14em]"
+      : "text-xs font-semibold uppercase tracking-[0.14em] text-fg-muted dark:text-zinc-400";
 
   const formClass =
     density === "compact"
@@ -81,8 +81,8 @@ export function StoryFilters({
 
   const btnClass =
     density === "compact"
-      ? "rounded-lg bg-emerald-600 px-3 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 active:scale-[0.99] dark:bg-emerald-500 dark:hover:bg-emerald-400 sm:rounded-xl sm:px-4 sm:py-2.5"
-      : "rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 active:scale-[0.99] dark:bg-emerald-500 dark:hover:bg-emerald-400";
+      ? "rounded-lg bg-accent px-3 py-2 text-sm font-semibold text-accent-fg shadow-sm transition hover:bg-accent-hover active:scale-[0.99] sm:rounded-xl sm:px-4 sm:py-2.5"
+      : "rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-accent-fg shadow-sm transition hover:bg-accent-hover active:scale-[0.99]";
 
   const secondaryBtnClass =
     density === "compact"
@@ -140,7 +140,7 @@ export function StoryFilters({
           </SectionHeaderIconBox>
           {titleBlock}
         </div>
-        <DisclosureChevron className="h-5 w-5 shrink-0 text-emerald-700 transition-transform duration-200 group-open:rotate-180 dark:text-emerald-300" />
+        <DisclosureChevron className="h-5 w-5 shrink-0 text-accent-text transition-transform duration-200 group-open:rotate-180" />
       </summary>
     ) : null;
 
@@ -222,7 +222,7 @@ export function StoryFilters({
             className={
               density === "compact"
                 ? `${btnClass} min-w-0 flex-1 sm:min-w-[7rem]`
-                : "w-full rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 active:scale-[0.99] dark:bg-emerald-500 dark:hover:bg-emerald-400 sm:w-auto sm:min-w-[7.5rem]"
+                : "w-full rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-accent-fg shadow-sm transition hover:bg-accent-hover active:scale-[0.99] sm:w-auto sm:min-w-[7.5rem]"
             }
           >
             Aplicar

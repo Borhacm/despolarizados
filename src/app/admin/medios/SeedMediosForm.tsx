@@ -68,7 +68,7 @@ export function SeedMediosForm() {
         <button
           type="submit"
           disabled={isPending}
-          className="w-full min-h-[48px] rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-emerald-700 disabled:opacity-60 sm:w-auto dark:bg-emerald-500 dark:hover:bg-emerald-400"
+          className="w-full min-h-[48px] rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-accent-fg shadow-sm hover:bg-accent-hover disabled:opacity-60 sm:w-auto"
         >
           {isPending
             ? "Sincronizando…"

@@ -2,6 +2,7 @@
 
 import { createBrowserSupabase } from "@/lib/supabase/browser";
 import { useCallback, useState } from "react";
+import { track } from "@/lib/analytics";
 
 export function LoginForm() {
   const [email, setEmail] = useState("");
@@ -24,6 +25,7 @@ export function LoginForm() {
           },
         });
         if (error) {
+          track("form_error", { form_id: "login", error_type: "server" });
           setStatus("err");
           setMessage(error.message);
           return;
@@ -33,6 +35,7 @@ export function LoginForm() {
           "Revisa tu bandeja: te hemos enviado un enlace para entrar.",
         );
       } catch {
+        track("form_error", { form_id: "login", error_type: "network" });
         setStatus("err");
         setMessage("Error de red. Inténtalo de nuevo.");
       }
@@ -53,7 +56,7 @@ export function LoginForm() {
       <div>
         <label
           htmlFor="login-email"
-          className="text-xs font-semibold uppercase tracking-[0.14em] text-zinc-500 dark:text-zinc-400"
+          className="text-xs font-semibold uppercase tracking-[0.14em] text-fg-muted dark:text-zinc-400"
         >
           Correo
         </label>
@@ -69,14 +72,14 @@ export function LoginForm() {
         />
       </div>
       {message && status === "err" ? (
-        <p className="text-sm text-red-600 dark:text-red-400" role="alert">
+        <p className="text-sm text-danger-text dark:text-red-400" role="alert">
           {message}
         </p>
       ) : null}
       <button
         type="submit"
         disabled={status === "loading"}
-        className="min-h-[48px] w-full rounded-xl bg-emerald-600 px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 disabled:opacity-60 dark:bg-emerald-500 dark:hover:bg-emerald-400"
+        className="min-h-[48px] w-full rounded-xl bg-accent px-4 py-3 text-sm font-semibold text-accent-fg shadow-sm transition hover:bg-accent-hover disabled:opacity-60"
       >
         {status === "loading" ? "Enviando…" : "Enviar enlace de acceso"}
       </button>

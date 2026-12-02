@@ -14,7 +14,7 @@ export default function AdminIngestaPage() {
   const hasSecret = hasAdminSecretConfigured();
 
   return (
-    <main className="mx-auto max-w-3xl flex-1 overflow-x-clip px-4 py-10 sm:px-6">
+    <main id="main" tabIndex={-1} className="mx-auto max-w-3xl flex-1 overflow-x-clip px-4 py-10 sm:px-6">
       <Link
         href="/"
         className="text-sm font-medium text-teal-700 hover:underline dark:text-teal-300"

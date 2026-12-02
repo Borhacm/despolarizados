@@ -32,7 +32,7 @@ export function HistoriaShareOgPreview({
           />
         ) : null}
         {status === "err" ? (
-          <div className="absolute inset-0 z-[1] flex flex-col items-center justify-center gap-1 px-4 text-center text-xs text-zinc-500 dark:text-zinc-400">
+          <div className="absolute inset-0 z-[1] flex flex-col items-center justify-center gap-1 px-4 text-center text-xs text-fg-muted dark:text-zinc-400">
             <span>No se pudo cargar la vista previa.</span>
             <span className="text-[10px] text-zinc-400">
               Recarga la página o prueba “Imagen vista previa” más abajo. Si sigue

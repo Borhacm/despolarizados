@@ -1,5 +1,6 @@
 import { getAppBaseUrl } from "@/lib/app-base-url";
 import type { CoverageMix } from "@/lib/coverage-mix";
+import { dsLight } from "@/lib/ds-tokens";
 
 type SendEmailParams = {
   to: string;
@@ -83,19 +84,19 @@ export function buildHistoriaUrl(id: string): string {
  * los clientes de correo no cargan hojas de estilo ni variables CSS.
  */
 const T = {
-  page: "#e8eaed",
-  surface: "#ffffff",
-  border: "#e4e4e7",
-  ink: "#18181b",
-  body: "#52525b",
-  muted: "#71717a",
-  accent: "#047857",
-  accentBtn: "#059669",
-  izq: "#f43f5e",
-  centro: "#a1a1aa",
-  der: "#0ea5e9",
-  track: "#e4e4e7",
-  font: "Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+  page: dsLight.color.bg,
+  surface: dsLight.color.surface,
+  border: dsLight.color.border,
+  ink: dsLight.color.fg,
+  body: dsLight.color["fg-secondary"],
+  muted: dsLight.color["fg-muted"],
+  accent: dsLight.color["accent-text"],
+  accentBtn: dsLight.color.accent,
+  izq: dsLight.spectrum.left,
+  centro: dsLight.spectrum.center,
+  der: dsLight.spectrum.right,
+  track: dsLight.color.border,
+  font: "'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
 } as const;
 
 function coverageHtml(mix: CoverageMix | null): string {

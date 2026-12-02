@@ -54,7 +54,7 @@ export function CoverageMixBar({
       <div className={trackClass} title={titleBar}>
         {viz.left ? (
           <div
-            className="absolute inset-y-0 z-[2] bg-rose-500/90 dark:bg-rose-600/90"
+            className="absolute inset-y-0 z-[2] bg-spectrum-left"
             style={{
               left: `${viz.left.left}%`,
               width: `${viz.left.width}%`,
@@ -63,7 +63,7 @@ export function CoverageMixBar({
         ) : null}
         {viz.center ? (
           <div
-            className="absolute inset-y-0 z-[3] bg-zinc-400 dark:bg-zinc-500"
+            className="absolute inset-y-0 z-[3] bg-spectrum-center"
             style={{
               left: `${viz.center.left}%`,
               width: `${viz.center.width}%`,
@@ -72,7 +72,7 @@ export function CoverageMixBar({
         ) : null}
         {viz.right ? (
           <div
-            className="absolute inset-y-0 z-[2] bg-sky-500/90 dark:bg-sky-500/85"
+            className="absolute inset-y-0 z-[2] bg-spectrum-right"
             style={{
               left: `${viz.right.left}%`,
               width: `${viz.right.width}%`,
@@ -81,25 +81,25 @@ export function CoverageMixBar({
         ) : null}
       </div>
       <div
-        className={`grid w-full min-w-0 gap-x-1 font-medium tabular-nums text-zinc-500 dark:text-zinc-400 sm:gap-x-2 ${text}`}
+        className={`grid w-full min-w-0 gap-x-1 font-medium tabular-nums text-fg-muted dark:text-zinc-400 sm:gap-x-2 ${text}`}
         style={{
           gridTemplateColumns: labelGridTemplate(izqPct, centroPct, derPct),
         }}
       >
         <div className="flex min-w-0 items-baseline justify-start gap-1">
-          <span className="shrink-0 text-zinc-500 dark:text-zinc-400">Izq</span>
+          <span className="shrink-0 text-fg-muted dark:text-zinc-400">Izq</span>
           <span className="whitespace-nowrap text-zinc-700 dark:text-zinc-300">
             {round(izqPct)}%
           </span>
         </div>
         <div className="flex min-w-0 items-baseline justify-center gap-1">
-          <span className="shrink-0 text-zinc-500 dark:text-zinc-400">Centro</span>
+          <span className="shrink-0 text-fg-muted dark:text-zinc-400">Centro</span>
           <span className="whitespace-nowrap text-zinc-700 dark:text-zinc-300">
             {round(centroPct)}%
           </span>
         </div>
         <div className="flex min-w-0 items-baseline justify-end gap-1">
-          <span className="shrink-0 text-zinc-500 dark:text-zinc-400">Der</span>
+          <span className="shrink-0 text-fg-muted dark:text-zinc-400">Der</span>
           <span className="whitespace-nowrap text-zinc-700 dark:text-zinc-300">
             {round(derPct)}%
           </span>

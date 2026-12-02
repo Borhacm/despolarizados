@@ -19,7 +19,7 @@ export default async function AnguloMuertoPage() {
   const supabase = createPublicClient();
   if (!supabase) {
     return (
-      <main className="mx-auto max-w-3xl flex-1 overflow-x-clip px-4 py-16 text-center text-zinc-600">
+      <main id="main" tabIndex={-1} className="mx-auto max-w-3xl flex-1 overflow-x-clip px-4 py-16 text-center text-zinc-600">
         Configura Supabase en <code>.env.local</code>.
       </main>
     );
@@ -32,7 +32,7 @@ export default async function AnguloMuertoPage() {
     rows = await fetchBlindspotHistorias(supabase, { limit: 24 });
   } catch {
     return (
-      <main className="mx-auto max-w-3xl flex-1 overflow-x-clip px-4 py-16 text-center text-red-600">
+      <main id="main" tabIndex={-1} className="mx-auto max-w-3xl flex-1 overflow-x-clip px-4 py-16 text-center text-danger-text">
         Error al cargar historias.
       </main>
     );
@@ -42,7 +42,7 @@ export default async function AnguloMuertoPage() {
   const covers = await fetchCoverImagesByHistoriaIds(supabase, ids);
 
   return (
-    <main className="mx-auto max-w-6xl flex-1 overflow-x-clip px-4 py-10 sm:px-6">
+    <main id="main" tabIndex={-1} className="mx-auto max-w-6xl flex-1 overflow-x-clip px-4 py-10 sm:px-6">
       <div className="mb-10 w-full">
         <div className="flex flex-col items-stretch gap-6 sm:flex-row sm:items-start sm:justify-between sm:gap-8">
           <div className="min-w-0 max-w-3xl flex-1">
@@ -58,10 +58,10 @@ export default async function AnguloMuertoPage() {
               o menos de la cobertura. Es orientativo, no una verificación
               independiente.
             </p>
-            <p className="mt-4 text-sm text-zinc-500">
+            <p className="mt-4 text-sm text-fg-muted">
               <Link
                 href="/"
-                className="font-medium text-emerald-700 underline decoration-emerald-300/70 underline-offset-2 hover:text-emerald-900 dark:text-emerald-400"
+                className="font-medium text-accent-text underline decoration-emerald-300/70 underline-offset-2 hover:text-fg"
               >
                 ← Volver al inicio
               </Link>

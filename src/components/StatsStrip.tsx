@@ -7,7 +7,7 @@ export function StatsStrip({ stats }: { stats: CatalogStats }) {
         <p className="text-2xl font-bold tabular-nums text-zinc-900 dark:text-zinc-50">
           {stats.medios}
         </p>
-        <p className="text-[11px] font-medium uppercase tracking-wide text-zinc-500">
+        <p className="text-[11px] font-medium uppercase tracking-wide text-fg-muted">
           Medios
         </p>
       </div>
@@ -15,7 +15,7 @@ export function StatsStrip({ stats }: { stats: CatalogStats }) {
         <p className="text-2xl font-bold tabular-nums text-zinc-900 dark:text-zinc-50">
           {stats.historiasHoy}
         </p>
-        <p className="text-[11px] font-medium uppercase tracking-wide text-zinc-500">
+        <p className="text-[11px] font-medium uppercase tracking-wide text-fg-muted">
           Comparadas hoy
         </p>
       </div>
@@ -23,7 +23,7 @@ export function StatsStrip({ stats }: { stats: CatalogStats }) {
         <p className="text-2xl font-bold tabular-nums text-zinc-900 dark:text-zinc-50">
           {stats.articulosHoy}
         </p>
-        <p className="text-[11px] font-medium uppercase tracking-wide text-zinc-500">
+        <p className="text-[11px] font-medium uppercase tracking-wide text-fg-muted">
           Artículos hoy
         </p>
       </div>

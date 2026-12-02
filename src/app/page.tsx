@@ -96,7 +96,7 @@ export default async function Home({ searchParams }: PageProps) {
 
   if (!supabase) {
     return (
-      <main className="mx-auto max-w-3xl flex-1 overflow-x-clip px-4 py-16 text-center">
+      <main id="main" tabIndex={-1} className="mx-auto max-w-3xl flex-1 overflow-x-clip px-4 py-16 text-center">
         <h1 className="text-2xl font-semibold text-zinc-900 dark:text-zinc-50">
           Configura Supabase
         </h1>
@@ -111,7 +111,7 @@ export default async function Home({ searchParams }: PageProps) {
           </code>{" "}
           y rellena URL y anon key.
         </p>
-        <p className="mt-4 text-sm text-zinc-500">
+        <p className="mt-4 text-sm text-fg-muted">
           Ejecuta la migración SQL en Supabase y luego{" "}
           <code className="rounded bg-zinc-100 px-1.5 py-0.5 dark:bg-zinc-800">
             seed_medios.sql
@@ -158,7 +158,7 @@ export default async function Home({ searchParams }: PageProps) {
 
   if (historiaIdsMedio && historiaIdsMedio.length === 0) {
     return (
-      <main className="mx-auto max-w-5xl flex-1 overflow-x-clip px-4 py-10 sm:px-6">
+      <main id="main" tabIndex={-1} className="mx-auto max-w-5xl flex-1 overflow-x-clip px-4 py-10 sm:px-6">
         <HomeHeader stats={stats} />
         <StoryFilters
           q={qRaw}
@@ -196,7 +196,7 @@ export default async function Home({ searchParams }: PageProps) {
 
   if (historiaIdsIn !== undefined && historiaIdsIn.length === 0) {
     return (
-      <main className="mx-auto max-w-5xl flex-1 overflow-x-clip px-4 py-10 sm:px-6">
+      <main id="main" tabIndex={-1} className="mx-auto max-w-5xl flex-1 overflow-x-clip px-4 py-10 sm:px-6">
         <HomeHeader stats={stats} />
         <StoryFilters
           q={qRaw}
@@ -270,9 +270,9 @@ export default async function Home({ searchParams }: PageProps) {
 
   if (error) {
     return (
-      <main className="mx-auto max-w-3xl flex-1 overflow-x-clip px-4 py-16 text-center">
-        <p className="font-medium text-red-600">Error al cargar historias</p>
-        <p className="mt-2 font-mono text-sm text-red-600/90">{error.message}</p>
+      <main id="main" tabIndex={-1} className="mx-auto max-w-3xl flex-1 overflow-x-clip px-4 py-16 text-center">
+        <p className="font-medium text-danger-text">Error al cargar historias</p>
+        <p className="mt-2 font-mono text-sm text-danger-text">{error.message}</p>
         <p className="mt-4 text-sm text-zinc-600 dark:text-zinc-400">
           Comprueba la migración inicial y, si buscas por texto, la migración FTS:{" "}
           <code className="rounded bg-zinc-100 px-1 dark:bg-zinc-800">
@@ -326,7 +326,7 @@ export default async function Home({ searchParams }: PageProps) {
   const rest = featured ? rows.filter((r) => r.id !== featured.id) : rows;
 
   return (
-    <main className="mx-auto max-w-6xl flex-1 overflow-x-clip px-4 py-10 sm:px-6">
+    <main id="main" tabIndex={-1} className="mx-auto max-w-6xl flex-1 overflow-x-clip px-4 py-10 sm:px-6">
       <HomeHeader stats={stats} />
       <TrendingChips terms={trending} collapsible defaultOpen={false} />
       <div className="relative isolate">
@@ -473,7 +473,7 @@ function HomeOrderTabs({
   const tabClass = (active: boolean) =>
     `inline-flex min-h-[40px] items-center rounded-full px-4 py-2 text-sm font-semibold transition ${
       active
-        ? "bg-emerald-600 text-white shadow-sm dark:bg-emerald-500"
+        ? "bg-accent text-accent-fg shadow-sm"
         : "bg-white text-zinc-700 ring-1 ring-zinc-200 hover:bg-zinc-50 dark:bg-zinc-900 dark:text-zinc-200 dark:ring-zinc-700 dark:hover:bg-zinc-800"
     }`;
 
@@ -514,7 +514,7 @@ function HomeHeader({ stats }: { stats: CatalogStats }) {
           <LogoMark size="pageHero" className="shrink-0" />
         </div>
         <div className="min-w-0 flex-1">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-emerald-700 dark:text-emerald-400">
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-accent-text">
             {dateLine}
           </p>
           <h1 className="mt-3 text-balance text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-4xl lg:text-[2.5rem] lg:leading-tight">
@@ -526,21 +526,21 @@ function HomeHeader({ stats }: { stats: CatalogStats }) {
             orientativa).{" "}
             <Link
               href="/medios"
-              className="font-semibold text-emerald-700 underline decoration-emerald-300/80 underline-offset-[3px] transition hover:text-emerald-900 hover:decoration-emerald-500 dark:text-emerald-400 dark:decoration-emerald-700 dark:hover:text-emerald-300"
+              className="font-semibold text-accent-text underline decoration-emerald-300/80 underline-offset-[3px] transition hover:text-fg hover:decoration-emerald-500 dark:decoration-emerald-700"
             >
               Medios
             </Link>{" "}
             ·{" "}
             <Link
               href="/feed"
-              className="font-semibold text-emerald-700 underline decoration-emerald-300/80 underline-offset-[3px] transition hover:text-emerald-900 hover:decoration-emerald-500 dark:text-emerald-400 dark:decoration-emerald-700 dark:hover:text-emerald-300"
+              className="font-semibold text-accent-text underline decoration-emerald-300/80 underline-offset-[3px] transition hover:text-fg hover:decoration-emerald-500 dark:decoration-emerald-700"
             >
               Para ti
             </Link>{" "}
             ·{" "}
             <Link
               href="/angulo-muerto"
-              className="font-semibold text-emerald-700 underline decoration-emerald-300/80 underline-offset-[3px] transition hover:text-emerald-900 hover:decoration-emerald-500 dark:text-emerald-400 dark:decoration-emerald-700 dark:hover:text-emerald-300"
+              className="font-semibold text-accent-text underline decoration-emerald-300/80 underline-offset-[3px] transition hover:text-fg hover:decoration-emerald-500 dark:decoration-emerald-700"
             >
               Ángulo muerto
             </Link>

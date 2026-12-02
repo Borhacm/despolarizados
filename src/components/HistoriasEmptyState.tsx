@@ -16,7 +16,7 @@ export function HistoriasEmptyState({
             Fecha → Cualquier momento
           </strong>
           , quitar la búsqueda o{" "}
-          <Link href="/" className="font-medium text-emerald-700 underline decoration-emerald-300/70 underline-offset-2 hover:text-emerald-900 dark:text-emerald-400">
+          <Link href="/" className="font-medium text-accent-text underline decoration-emerald-300/70 underline-offset-2 hover:text-fg">
             limpiar
           </Link>
           .
@@ -60,7 +60,7 @@ export function HistoriasEmptyState({
           Ejecuta la ingesta desde el panel:{" "}
           <Link
             href={ADMIN_HUB_PATH}
-            className="font-medium text-emerald-700 underline decoration-emerald-300/70 underline-offset-2 hover:text-emerald-900 dark:text-emerald-400"
+            className="font-medium text-accent-text underline decoration-emerald-300/70 underline-offset-2 hover:text-fg"
           >
             acceso interno → ingesta
           </Link>{" "}
@@ -73,7 +73,7 @@ export function HistoriasEmptyState({
           &quot;http://localhost:3000/api/cron/ingest&quot;
       </pre>
 
-      <p className="mt-4 text-xs text-zinc-500 dark:text-zinc-500">
+      <p className="mt-4 text-xs text-fg-muted dark:text-zinc-500">
         La primera ejecución puede tardar un minuto o varios. Si falla, revisa la
         respuesta JSON o{" "}
         <Link href="/medios" className="underline">

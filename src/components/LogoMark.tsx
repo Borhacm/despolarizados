@@ -37,7 +37,7 @@ type Props = {
 export function LogoMark({ size = "nav", className }: Props) {
   return (
     <span
-      className={`inline-flex shrink-0 text-emerald-600 dark:text-emerald-400 [&>svg]:block [&>svg]:h-full [&>svg]:w-full ${SIZE[size]} ${className ?? ""}`}
+      className={`inline-flex shrink-0 text-accent-text [&>svg]:block [&>svg]:h-full [&>svg]:w-full ${SIZE[size]} ${className ?? ""}`}
       dangerouslySetInnerHTML={{ __html: BRAND_LOGO_SVG }}
       aria-hidden
     />

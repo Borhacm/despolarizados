@@ -40,7 +40,7 @@ export function MergeHistoriasForm() {
         >
           Historia que conservas (destino)
         </label>
-        <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
+        <p className="mt-1 text-xs text-fg-muted dark:text-zinc-400">
           UUID de la página que quieres mantener (p. ej. copiado de la URL{" "}
           <code className="font-mono">/historia/[id]</code>).
         </p>
@@ -61,7 +61,7 @@ export function MergeHistoriasForm() {
         >
           Historia que se fusiona y elimina (origen)
         </label>
-        <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
+        <p className="mt-1 text-xs text-fg-muted dark:text-zinc-400">
           Todos sus artículos pasan al destino; esta fila se borra.
         </p>
         <input
@@ -94,7 +94,7 @@ export function MergeHistoriasForm() {
       <button
         type="submit"
         disabled={isPending}
-        className="min-h-[48px] w-full rounded-xl bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-800 disabled:opacity-60 dark:bg-emerald-600 dark:hover:bg-emerald-500"
+        className="min-h-[48px] w-full rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-accent-fg transition hover:bg-accent-hover disabled:opacity-60"
       >
         {isPending ? "Fusionando…" : "Fusionar historias"}
       </button>
