@@ -15,15 +15,9 @@ import {
 import { copyTextToClipboard } from "@/lib/copy-to-clipboard";
 import { historiaInstagramCaption } from "@/lib/share/historia-share-copy";
 import { isMobileShareContext } from "@/lib/share/mobile-instagram-share";
-import {
-  buildFacebookShareUrl,
-  buildLinkedInShareUrl,
-  buildRedditSubmitUrl,
-  buildTwitterIntentUrl,
-  buildWhatsAppShareUrl,
-} from "@/lib/share/social-share-urls";
 import { sharePngBlobWithWebShareOrDownload } from "@/lib/share/web-share-png-blob";
 import { track } from "@/lib/analytics";
+import { ShareMenu } from "@bocalma/ds";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
 export type HistoriaShareOptionsProps = {
@@ -43,9 +37,6 @@ function assetPngPaths(historiaId: string) {
     story: `/historia/${historiaId}/story-image`,
   };
 }
-
-const iconBtnBase =
-  "inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-zinc-200/90 bg-white shadow-sm transition hover:border-emerald-300/80 hover:bg-emerald-50/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500 dark:border-zinc-700 dark:bg-zinc-950 dark:hover:border-emerald-700/80 dark:hover:bg-emerald-950/30";
 
 export function HistoriaShareOptions({
   historiaId,
@@ -70,43 +61,6 @@ export function HistoriaShareOptions({
   const igCaption = historiaInstagramCaption(title, url);
   const fetchPaths = useMemo(() => assetPngPaths(historiaId), [historiaId]);
 
-  const linkItems = useMemo(
-    () =>
-      [
-        {
-          key: "x",
-          href: buildTwitterIntentUrl(url),
-          label: "Abrir en X",
-          Icon: IconX,
-        },
-        {
-          key: "whatsapp",
-          href: buildWhatsAppShareUrl(url),
-          label: "Compartir en WhatsApp",
-          Icon: IconWhatsApp,
-        },
-        {
-          key: "linkedin",
-          href: buildLinkedInShareUrl(url),
-          label: "Compartir en LinkedIn",
-          Icon: IconLinkedIn,
-        },
-        {
-          key: "facebook",
-          href: buildFacebookShareUrl(url),
-          label: "Compartir en Facebook",
-          Icon: IconFacebook,
-        },
-        {
-          key: "reddit",
-          href: buildRedditSubmitUrl(url, title),
-          label: "Publicar en Reddit",
-          Icon: IconReddit,
-        },
-      ] as const,
-    [title, url],
-  );
-
   const flash = useCallback((msg: string) => {
     setFeedback(msg);
     window.setTimeout(() => setFeedback(null), 2600);
@@ -123,7 +77,7 @@ export function HistoriaShareOptions({
   }, [url]);
 
   const onCopyUrl = useCallback(() => {
-    track("share", { method: "copy_link", historia_id: historiaId });
+    track("share", { method: "copy", item_id: historiaId, content_type: "historia" });
     setShowIgManual(false);
     setError(null);
     void copyUrlToClipboardAsync().then((ok) => {
@@ -139,7 +93,7 @@ export function HistoriaShareOptions({
   }, []);
 
   const onShareOgPng = useCallback(async () => {
-    track("share", { method: "image_horizontal", historia_id: historiaId });
+    track("share", { method: "image_horizontal", item_id: historiaId, content_type: "historia" });
     setOgBusy(true);
     setError(null);
     try {
@@ -171,7 +125,7 @@ export function HistoriaShareOptions({
   ]);
 
   const onStoryImage = useCallback(async () => {
-    track("share", { method: "image_vertical", historia_id: historiaId });
+    track("share", { method: "image_vertical", item_id: historiaId, content_type: "historia" });
     setStoryBusy(true);
     setError(null);
     try {
@@ -217,7 +171,7 @@ export function HistoriaShareOptions({
    * escritorio descargamos la imagen. En ambos casos el texto queda copiado para el pie.
    */
   const onInstagram = useCallback(async () => {
-    track("share", { method: "instagram", historia_id: historiaId });
+    track("share", { method: "instagram", item_id: historiaId, content_type: "historia" });
     setIgBusy(true);
     setError(null);
     setIgHint(null);
@@ -272,7 +226,7 @@ export function HistoriaShareOptions({
       onCopyUrl();
       return;
     }
-    track("share", { method: "native", historia_id: historiaId });
+    track("share", { method: "native", item_id: historiaId, content_type: "historia" });
     setShareBusy(true);
     setError(null);
     try {
@@ -294,13 +248,13 @@ export function HistoriaShareOptions({
 
   const imgRowBtnClass =
     variant === "modal"
-      ? "inline-flex min-h-[44px] flex-1 basis-[calc(50%-0.25rem)] items-center justify-center gap-2 rounded-xl border border-zinc-200/90 bg-zinc-50/90 px-3 py-2 text-sm font-semibold text-zinc-800 shadow-sm transition hover:border-emerald-300 hover:bg-white disabled:opacity-60 dark:border-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-100 dark:hover:border-emerald-700"
-      : "inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl border border-zinc-200/90 bg-zinc-50/90 px-2 py-2 text-xs font-semibold text-zinc-800 shadow-sm transition hover:border-emerald-300 disabled:opacity-60 sm:min-h-0 sm:max-w-[11rem] dark:border-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-100";
+      ? "inline-flex min-h-[44px] flex-1 basis-[calc(50%-0.25rem)] items-center justify-center gap-2 rounded-xl border border-border/90 bg-bg-subtle/90 px-3 py-2 text-sm font-semibold text-fg shadow-sm transition hover:border-border hover:bg-surface disabled:opacity-60"
+      : "inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl border border-border/90 bg-bg-subtle/90 px-2 py-2 text-xs font-semibold text-fg shadow-sm transition hover:border-border disabled:opacity-60 sm:min-h-0 sm:max-w-[11rem]";
 
   const nativeBtnClass =
     variant === "modal"
-      ? "flex w-full min-h-[48px] items-center justify-center gap-2 rounded-xl border border-emerald-200/90 bg-emerald-50/90 px-4 py-3 text-sm font-semibold text-emerald-950 shadow-sm transition hover:bg-emerald-100/90 disabled:opacity-60 dark:border-emerald-800/60 dark:bg-emerald-950/35 dark:text-emerald-100 dark:hover:bg-emerald-950/55"
-      : "inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-emerald-200/90 bg-emerald-50/90 px-3 py-2 text-xs font-semibold text-emerald-950 shadow-sm transition hover:bg-emerald-100/90 disabled:opacity-60 sm:min-h-0 dark:border-emerald-800/60 dark:bg-emerald-950/35 dark:text-emerald-100";
+      ? "flex w-full min-h-[48px] items-center justify-center gap-2 rounded-xl border border-border/90 bg-accent-soft/90 px-4 py-3 text-sm font-semibold text-accent-text shadow-sm transition hover:bg-accent-soft/90 disabled:opacity-60"
+      : "inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-border/90 bg-accent-soft/90 px-3 py-2 text-xs font-semibold text-accent-text shadow-sm transition hover:bg-accent-soft/90 disabled:opacity-60 sm:min-h-0";
 
   const networksWrap =
     variant === "modal"
@@ -316,14 +270,14 @@ export function HistoriaShareOptions({
       ) : null}
 
       {error ? (
-        <p className="text-xs font-medium text-danger-text dark:text-red-400">
+        <p className="text-xs font-medium text-danger-text">
           {error}
         </p>
       ) : null}
 
       {showIgManual ? (
-        <div className="rounded-xl border border-amber-200/90 bg-amber-50/90 p-3 dark:border-amber-900/50 dark:bg-amber-950/30">
-          <p className="mb-2 text-xs font-medium text-amber-950 dark:text-amber-100">
+        <div className="rounded-xl border border-warning/90 bg-warning-soft/90 p-3">
+          <p className="mb-2 text-xs font-medium text-warning-text">
             Copia manualmente (Cmd/Ctrl+C).
           </p>
           <textarea
@@ -331,7 +285,7 @@ export function HistoriaShareOptions({
             value={igCaption}
             rows={4}
             aria-label="Texto para copiar en Instagram"
-            className="w-full resize-y rounded-lg border border-amber-200/80 bg-white px-2 py-1.5 text-xs text-zinc-900 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+            className="w-full resize-y rounded-lg border border-warning/80 bg-surface px-2 py-1.5 text-xs text-fg"
             onFocus={(e) => e.target.select()}
           />
         </div>
@@ -355,7 +309,7 @@ export function HistoriaShareOptions({
 
       {variant === "modal" ? (
         <div className="space-y-2">
-          <p className="text-[11px] font-semibold uppercase tracking-wide text-fg-muted dark:text-zinc-400">
+          <p className="text-sm font-medium text-fg-secondary">
             Imagen para guardar o Stories
           </p>
           <div className="flex flex-wrap gap-2">
@@ -408,43 +362,38 @@ export function HistoriaShareOptions({
 
       <div>
         <p
-          className={`mb-2 text-[11px] font-semibold uppercase tracking-wide text-fg-muted dark:text-zinc-400 ${variant === "bar" ? "sr-only" : ""}`}
+          className={`mb-2 text-sm font-medium text-fg-secondary ${variant === "bar" ? "sr-only" : ""}`}
         >
           Enlace y redes
         </p>
         <div className={networksWrap}>
-          {linkItems.map(({ key, href, label, Icon }) => (
-            <a
-              key={key}
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={label}
-              title={label}
-              onClick={() => track("share", { method: key, historia_id: historiaId })}
-              className={iconBtnBase}
-            >
-              <Icon className="h-5 w-5" />
-            </a>
-          ))}
+          <ShareMenu
+            url={url}
+            title={title}
+            itemId={historiaId}
+            contentType="historia"
+            targets={["x", "whatsapp", "linkedin", "facebook", "reddit", "copy"]}
+            labels={{ x: "Abrir en X", whatsapp: "Compartir en WhatsApp", linkedin: "Compartir en LinkedIn", facebook: "Compartir en Facebook", reddit: "Publicar en Reddit" }}
+            icons={{
+              x: <IconX />,
+              whatsapp: <IconWhatsApp />,
+              linkedin: <IconLinkedIn />,
+              facebook: <IconFacebook />,
+              reddit: <IconReddit />,
+              copy: <IconLink />,
+            }}
+            iconOnly
+            label="Compartir en redes"
+          />
           <button
             type="button"
             onClick={() => void onInstagram()}
             disabled={igBusy}
             aria-label="Compartir en Instagram"
             title="Compartir en Instagram"
-            className={`${iconBtnBase} disabled:opacity-60`}
+            className="ds-share-item w-11 justify-center !px-0 disabled:opacity-60"
           >
             <IconInstagram className="h-5 w-5" />
-          </button>
-          <button
-            type="button"
-            onClick={onCopyUrl}
-            aria-label="Copiar enlace"
-            title="Copiar enlace"
-            className={iconBtnBase}
-          >
-            <IconLink className="h-5 w-5" />
           </button>
         </div>
       </div>
@@ -452,7 +401,7 @@ export function HistoriaShareOptions({
       {igHint ? (
         <p
           role="status"
-          className="rounded-xl border border-zinc-200/80 bg-zinc-50/60 px-3 py-2.5 text-xs leading-snug text-zinc-700 dark:border-zinc-700/80 dark:bg-zinc-950/40 dark:text-zinc-300"
+          className="rounded-xl border border-border/80 bg-bg-subtle/60 px-3 py-2.5 text-xs leading-snug text-fg-secondary"
         >
           {igHint}
         </p>

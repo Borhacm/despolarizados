@@ -3,6 +3,7 @@ import { StoryCard } from "@/components/StoryCard";
 import { StoryFilters } from "@/components/StoryFilters";
 import { FeedEmailSignup } from "@/components/FeedEmailSignup";
 import { TrendingChips } from "@/components/TrendingChips";
+import { TrackSearch } from "@/components/TrackSearch";
 import { FEED_COOKIE } from "@/lib/feed-cookie";
 import { resolveFeedMedioSlugs } from "@/lib/feed-resolve";
 import { fetchCoverageMixByHistoriaIds } from "@/lib/coverage-mix";
@@ -63,7 +64,7 @@ export default async function FeedPage({ searchParams }: PageProps) {
 
   if (!supabase) {
     return (
-      <main id="main" tabIndex={-1} className="mx-auto max-w-3xl flex-1 overflow-x-clip px-4 py-16 text-center text-zinc-600">
+      <main id="main" tabIndex={-1} className="mx-auto max-w-3xl flex-1 overflow-x-clip px-4 py-16 text-center text-fg-muted">
         Configura Supabase en <code>.env.local</code>.
       </main>
     );
@@ -89,13 +90,13 @@ export default async function FeedPage({ searchParams }: PageProps) {
     return (
       <main id="main" tabIndex={-1} className="mx-auto max-w-2xl flex-1 overflow-x-clip px-4 py-10 sm:px-6 lg:max-w-3xl">
         <header className="mb-8">
-          <h1 className="text-balance text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-3xl">
+          <h1 className="text-balance text-2xl font-bold tracking-tight text-fg sm:text-3xl">
             Para ti
           </h1>
-          <p className="mt-3 max-w-2xl text-pretty text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+          <p className="mt-3 max-w-2xl text-pretty text-base leading-relaxed text-fg-muted">
             <Link
               href="/login"
-              className="font-semibold text-accent-text underline decoration-emerald-300/70 underline-offset-2 hover:text-fg"
+              className="font-semibold text-accent-text underline decoration-accent/40 underline-offset-2 hover:text-fg"
             >
               Entra con tu correo
             </Link>{" "}
@@ -124,10 +125,10 @@ export default async function FeedPage({ searchParams }: PageProps) {
     return (
       <main id="main" tabIndex={-1} className="mx-auto max-w-5xl flex-1 overflow-x-clip px-4 py-10 sm:px-6">
         <FeedHeader feedSource={feedSource} slugs={feedSlugs} />
-        <p className="mt-6 rounded-2xl border border-zinc-200 bg-white p-8 text-center text-zinc-600 dark:border-zinc-800 dark:bg-zinc-950/40">
+        <p className="mt-6 rounded-2xl border border-border bg-surface p-8 text-center text-fg-muted">
           No hay historias agrupadas aún para estos medios. Espera a la ingesta
           o añade más medios en{" "}
-          <Link href="/medios" className="text-accent-text underline decoration-emerald-300/70 underline-offset-2 hover:text-fg">
+          <Link href="/medios" className="text-accent-text underline decoration-accent/40 underline-offset-2 hover:text-fg">
             el catálogo
           </Link>
           .
@@ -150,7 +151,7 @@ export default async function FeedPage({ searchParams }: PageProps) {
     return (
       <main id="main" tabIndex={-1} className="mx-auto max-w-5xl flex-1 overflow-x-clip px-4 py-10 sm:px-6">
         <FeedHeader feedSource={feedSource} slugs={feedSlugs} />
-        <p className="mt-6 rounded-2xl border border-zinc-200 bg-white p-8 text-center text-zinc-600 dark:border-zinc-800 dark:bg-zinc-950/40">
+        <p className="mt-6 rounded-2xl border border-border bg-surface p-8 text-center text-fg-muted">
           Ninguna historia de tus medios seguidos tiene cobertura con esa orientación.
           Prueba <strong>Todas</strong> u otra opción en el filtro.
         </p>
@@ -257,14 +258,14 @@ export default async function FeedPage({ searchParams }: PageProps) {
         collapsible
         defaultOpen={false}
       />
-      <p className="mb-6 break-words text-sm text-fg-muted dark:text-zinc-400">
+      <p className="mb-6 break-words text-sm text-fg-muted">
         {feedSource === "auth"
           ? `Historias donde interviene al menos uno de tus medios (${feedSlugs.length} en tu cuenta).`
           : `Historias donde interviene al menos uno de tus medios (${feedSlugs.length} en la cookie de este navegador). `}
         {feedSource === "cookie" ? (
           <Link
             href="/login"
-            className="font-semibold text-accent-text underline decoration-emerald-300/70 underline-offset-2 hover:text-fg"
+            className="font-semibold text-accent-text underline decoration-accent/40 underline-offset-2 hover:text-fg"
           >
             Entrar con correo
           </Link>
@@ -288,9 +289,10 @@ export default async function FeedPage({ searchParams }: PageProps) {
         />
       </div>
 
+      {q.trim() && page === 1 ? <TrackSearch term={q} count={rows.length} /> : null}
       {rows.length === 0 ? (
-        <div className="rounded-2xl border border-zinc-200 bg-white p-10 text-center dark:border-zinc-800 dark:bg-zinc-950/40">
-          <p className="text-zinc-600 dark:text-zinc-400">
+        <div className="rounded-2xl border border-border bg-surface p-10 text-center">
+          <p className="text-fg-muted">
             Nada que coincida con la búsqueda o la ventana de fechas.
           </p>
         </div>
@@ -343,25 +345,25 @@ function FeedHeader({
   return (
     <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-2">
       <div className="min-w-0">
-        <h1 className="text-2xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-3xl">
+        <h1 className="text-2xl font-semibold tracking-tight text-fg sm:text-3xl">
           Para ti
         </h1>
-        <p className="mt-1 break-words text-sm text-fg-muted dark:text-zinc-400">
+        <p className="mt-1 break-words text-sm text-fg-muted">
           Medios seguidos: {slugs.length ? slugs.join(", ") : "—"}
         </p>
         {feedSource === "auth" ? (
-          <p className="mt-1 text-xs text-fg-muted dark:text-zinc-500">
+          <p className="mt-1 text-xs text-fg-muted">
             Sesión con correo: la selección está guardada para tu usuario.
           </p>
         ) : feedSource === "cookie" ? (
-          <p className="mt-1 text-xs text-fg-muted dark:text-zinc-500">
+          <p className="mt-1 text-xs text-fg-muted">
             Sin sesión: la lista solo vive en la cookie de este navegador.
           </p>
         ) : null}
       </div>
       <Link
         href="/"
-        className="inline-flex min-h-[44px] shrink-0 items-center text-sm font-semibold text-accent-text decoration-emerald-300/70 underline-offset-2 hover:underline sm:min-h-0"
+        className="inline-flex min-h-[44px] shrink-0 items-center text-sm font-semibold text-accent-text decoration-accent/40 underline-offset-2 hover:underline sm:min-h-0"
       >
         ← Todas las historias
       </Link>

@@ -18,20 +18,20 @@ export default function AdminMediosPage() {
     <main id="main" tabIndex={-1} className="mx-auto max-w-3xl flex-1 overflow-x-clip px-4 py-10 sm:px-6">
       <Link
         href="/medios"
-        className="text-sm font-medium text-teal-700 hover:underline dark:text-teal-300"
+        className="text-sm font-medium text-accent-text hover:underline"
       >
         ← Volver a medios
       </Link>
-      <h1 className="mt-6 text-2xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-3xl">
+      <h1 className="mt-6 text-2xl font-semibold tracking-tight text-fg sm:text-3xl">
         Añadir medio
       </h1>
-      <p className="mt-2 max-w-xl text-sm text-zinc-600 dark:text-zinc-400">
+      <p className="mt-2 max-w-xl text-sm text-fg-muted">
         Inserta una fila en el catálogo (escalable). La ingesta usará los RSS
         listados en las siguientes ejecuciones del cron.
       </p>
 
       {!hasSecret ? (
-        <div className="mt-8 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-100">
+        <div className="mt-8 rounded-2xl border border-warning bg-warning-soft px-4 py-3 text-sm text-warning-text">
           Configura <code className="font-mono">CRON_SECRET</code> o{" "}
           <code className="font-mono">ADMIN_SECRET</code> en{" "}
           <code className="font-mono">.env.local</code> y reinicia{" "}
@@ -41,10 +41,10 @@ export default function AdminMediosPage() {
         <div className="mt-10 space-y-10">
           <SeedMediosForm />
           <div>
-            <h2 className="text-lg font-semibold text-zinc-900 dark:text-zinc-50">
+            <h2 className="text-lg font-semibold text-fg">
               Añadir un medio a mano
             </h2>
-            <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+            <p className="mt-1 text-sm text-fg-muted">
               Un solo RSS o varios (uno por línea).
             </p>
             <div className="mt-6">

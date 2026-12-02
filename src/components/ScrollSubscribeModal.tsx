@@ -99,7 +99,7 @@ export function ScrollSubscribeModal() {
           return;
         }
         setStatus("done");
-        track("newsletter_signup", { frecuencia: frequency, ubicacion: "modal_scroll" });
+        track("newsletter_signup", { frequency, location: "modal_scroll" });
         setMessage(data.message ?? "Revisa tu correo.");
         window.setTimeout(() => setOpen(false), 4000);
       } catch {
@@ -115,7 +115,7 @@ export function ScrollSubscribeModal() {
 
   return (
     <div
-      className="fixed inset-0 z-modal flex items-end justify-center bg-black/45 p-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:items-center sm:p-6 sm:pb-6"
+      className="fixed inset-0 z-modal flex items-end justify-center bg-overlay p-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:items-center sm:p-6 sm:pb-6"
       role="dialog"
       aria-modal="true"
       aria-labelledby="newsletter-modal-title"
@@ -126,14 +126,14 @@ export function ScrollSubscribeModal() {
         aria-label="Cerrar"
         onClick={dismiss}
       />
-      <div className="relative w-full max-w-md rounded-2xl border border-zinc-200 bg-[var(--surface)] p-6 shadow-xl dark:border-zinc-800 dark:bg-zinc-900">
+      <div className="relative w-full max-w-md rounded-2xl border border-border bg-[var(--surface)] p-6 shadow-overlay">
         <h2
           id="newsletter-modal-title"
-          className="text-lg font-semibold text-zinc-900 dark:text-zinc-50"
+          className="text-lg font-semibold text-fg"
         >
           Boletín Despolarizados
         </h2>
-        <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+        <p className="mt-2 text-sm leading-relaxed text-fg-muted">
           Recibe por correo las historias nuevas que vayamos agrupando desde
           varios medios. Elige frecuencia y confirma el enlace que te enviemos.
         </p>
@@ -141,7 +141,7 @@ export function ScrollSubscribeModal() {
           <div>
             <label
               htmlFor="newsletter-email"
-              className="block text-xs font-medium uppercase tracking-wide text-fg-muted dark:text-zinc-400"
+              className="block text-xs font-medium text-fg-muted"
             >
               Correo
             </label>
@@ -162,17 +162,17 @@ export function ScrollSubscribeModal() {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="mt-1.5 w-full rounded-xl border border-zinc-200 bg-white px-3 py-2 text-base text-zinc-900 outline-none ring-emerald-500/0 transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/30 sm:text-sm dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-50"
+              className="mt-1.5 w-full rounded-xl border border-border bg-surface px-3 py-2 text-base text-fg outline-none ring-focus/0 transition focus:border-accent focus:ring-2 focus:ring-focus/30 sm:text-sm"
               placeholder="tu@correo.com"
               disabled={status === "loading"}
             />
           </div>
           <div>
-            <span className="block text-xs font-medium uppercase tracking-wide text-fg-muted dark:text-zinc-400">
+            <span className="block text-xs font-medium text-fg-muted">
               Frecuencia
             </span>
             <div className="mt-2 flex gap-3">
-              <label className="flex cursor-pointer items-center gap-2 text-sm text-zinc-700 dark:text-zinc-300">
+              <label className="flex cursor-pointer items-center gap-2 text-sm text-fg-secondary">
                 <input
                   type="radio"
                   name="frequency"
@@ -182,7 +182,7 @@ export function ScrollSubscribeModal() {
                 />
                 Diaria
               </label>
-              <label className="flex cursor-pointer items-center gap-2 text-sm text-zinc-700 dark:text-zinc-300">
+              <label className="flex cursor-pointer items-center gap-2 text-sm text-fg-secondary">
                 <input
                   type="radio"
                   name="frequency"
@@ -198,7 +198,7 @@ export function ScrollSubscribeModal() {
             <p
               className={
                 status === "err"
-                  ? "text-sm text-danger-text dark:text-red-400"
+                  ? "text-sm text-danger-text"
                   : "text-sm text-accent-text"
               }
             >
@@ -209,7 +209,7 @@ export function ScrollSubscribeModal() {
             <button
               type="button"
               onClick={dismiss}
-              className="rounded-xl border border-zinc-200 px-4 py-2 text-sm font-medium text-zinc-700 transition hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
+              className="rounded-xl border border-border px-4 py-2 text-sm font-medium text-fg-secondary transition hover:bg-bg-subtle"
               disabled={status === "loading"}
             >
               Ahora no

@@ -97,7 +97,7 @@ export default async function HistoriaPage(props: PageProps) {
   const supabase = createPublicClient();
   if (!supabase) {
     return (
-      <div className="mx-auto max-w-3xl px-4 py-16 text-center text-zinc-600">
+      <div className="mx-auto max-w-3xl px-4 py-16 text-center text-fg-muted">
         Configura las variables de Supabase en <code>.env.local</code>.
       </div>
     );
@@ -175,19 +175,19 @@ export default async function HistoriaPage(props: PageProps) {
         <div className="mx-auto max-w-3xl space-y-5">
           <Link
             href="/"
-            className="inline-flex min-h-[44px] items-center text-sm font-semibold text-accent-text decoration-emerald-300/70 underline-offset-2 hover:underline sm:min-h-0"
+            className="inline-flex min-h-[44px] items-center text-sm font-semibold text-accent-text decoration-accent/40 underline-offset-2 hover:underline sm:min-h-0"
           >
             ← Inicio
           </Link>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-fg-muted dark:text-zinc-400">
+          <p className="text-xs font-semibold text-fg-muted">
             Comparativa · {historia.medio_count} medios · {historia.article_count}{" "}
             artículos
           </p>
-          <h1 className="text-balance text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-4xl">
+          <h1 className="text-balance text-2xl font-bold tracking-tight text-fg sm:text-4xl">
             {historia.titulo_canonico}
           </h1>
           {historia.resumen_canonico ? (
-            <p className="text-pretty text-base leading-relaxed text-zinc-600 sm:text-lg dark:text-zinc-400">
+            <p className="text-pretty text-base leading-relaxed text-fg-muted sm:text-lg">
               {snippet(historia.resumen_canonico, 300)}
             </p>
           ) : null}
@@ -200,7 +200,7 @@ export default async function HistoriaPage(props: PageProps) {
             />
           </div>
           {heroImage ? (
-            <div className="relative mt-2 max-h-[420px] overflow-hidden rounded-2xl border border-zinc-200/80 bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900">
+            <div className="relative mt-2 max-h-[420px] overflow-hidden rounded-2xl border border-border/80 bg-surface-hover">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={heroImage}
@@ -210,10 +210,10 @@ export default async function HistoriaPage(props: PageProps) {
               />
             </div>
           ) : null}
-          <div className="space-y-6 border-t border-zinc-200/80 pt-6 dark:border-zinc-800/80">
+          <div className="space-y-6 border-t border-border/80 pt-6">
             {coverageMix ? (
               <div>
-                <p className="mb-2 text-[11px] font-semibold uppercase tracking-wide text-fg-muted dark:text-zinc-400">
+                <p className="mb-2 text-xs font-semibold text-fg-muted">
                   Cobertura por orientación (medios únicos)
                 </p>
                 <CoverageMixBar mix={coverageMix} />
@@ -228,13 +228,13 @@ export default async function HistoriaPage(props: PageProps) {
       </div>
 
       <section className="mb-12">
-        <h2 className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-fg-muted dark:text-zinc-400">
+        <h2 className="mb-4 text-xs font-semibold text-fg-muted">
           Medios ordenados en el espectro (izq. → der.)
         </h2>
-        <p className="mb-3 text-xs text-fg-muted sm:hidden dark:text-zinc-400">
+        <p className="mb-3 text-xs text-fg-muted sm:hidden">
           Una tarjeta por medio; el orden sigue el espectro editorial.
         </p>
-        <p className="mb-2 hidden text-xs text-fg-muted sm:block lg:hidden dark:text-zinc-400">
+        <p className="mb-2 hidden text-xs text-fg-muted sm:block lg:hidden">
           Si no ves todas las columnas, desplaza la tabla horizontalmente.
         </p>
 
@@ -244,26 +244,26 @@ export default async function HistoriaPage(props: PageProps) {
             return (
               <li
                 key={a.id}
-                className="rounded-2xl border border-zinc-200/90 bg-white p-4 shadow-sm dark:border-zinc-800 dark:bg-zinc-950/50"
+                className="rounded-2xl border border-border/90 bg-surface p-4 shadow-sm"
               >
                 <div className="flex flex-wrap items-start justify-between gap-2 gap-y-1">
                   <div className="min-w-0">
                     {m?.slug ? (
                       <Link
                         href={`/medios/${m.slug}`}
-                        className="font-semibold text-zinc-900 hover:text-fg hover:underline dark:text-zinc-100"
+                        className="font-semibold text-fg hover:text-fg hover:underline"
                       >
                         {m?.nombre ?? "—"}
                       </Link>
                     ) : (
-                      <span className="font-semibold text-zinc-900 dark:text-zinc-100">
+                      <span className="font-semibold text-fg">
                         {m?.nombre ?? "—"}
                       </span>
                     )}
                   </div>
                   <div className="flex shrink-0 flex-wrap items-center justify-end gap-2">
                     {m?.sesgo ? <SesgoPill sesgo={m.sesgo} /> : null}
-                    <span className="text-xs text-fg-muted dark:text-zinc-400">
+                    <span className="text-xs text-fg-muted">
                       {m?.sesgo ?? "—"}
                     </span>
                   </div>
@@ -271,16 +271,16 @@ export default async function HistoriaPage(props: PageProps) {
                 <a
                   href={a.url}
                   data-ev="outbound_click"
-                  data-ev-medio={m?.nombre}
-                  data-ev-lado={m?.sesgo ? sesgoLabelShort(m.sesgo) : undefined}
-                  data-ev-historia-id={id}
+                  data-ev-outlet={m?.nombre}
+                  data-ev-bias-side={m?.sesgo ? sesgoLabelShort(m.sesgo) : undefined}
+                  data-ev-item-id={id}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-3 block break-words text-sm font-medium text-emerald-800 underline-offset-2 hover:underline dark:text-emerald-200"
+                  className="mt-3 block break-words text-sm font-medium text-accent-text underline-offset-2 hover:underline"
                 >
                   {a.titulo}
                 </a>
-                <p className="mt-2 text-xs tabular-nums text-fg-muted dark:text-zinc-400">
+                <p className="mt-2 text-xs tabular-nums text-fg-muted">
                   {formatDateTimeEs(a.fecha_pub)}
                 </p>
               </li>
@@ -288,18 +288,18 @@ export default async function HistoriaPage(props: PageProps) {
           })}
         </ul>
 
-        <div className="relative hidden overflow-hidden rounded-2xl border border-zinc-200/90 bg-white shadow-sm sm:block dark:border-zinc-800 dark:bg-zinc-950/40">
+        <div className="relative hidden overflow-hidden rounded-2xl border border-border/90 bg-surface shadow-sm sm:block">
           <div
-            className="pointer-events-none absolute inset-y-0 left-0 z-[1] w-5 rounded-l-2xl bg-gradient-to-r from-white to-transparent dark:from-zinc-950 lg:hidden"
+            className="pointer-events-none absolute inset-y-0 left-0 z-[1] w-5 rounded-l-2xl bg-surface to-transparent lg:hidden"
             aria-hidden
           />
           <div
-            className="pointer-events-none absolute inset-y-0 right-0 z-[1] w-5 rounded-r-2xl bg-gradient-to-l from-white to-transparent dark:from-zinc-950 lg:hidden"
+            className="pointer-events-none absolute inset-y-0 right-0 z-[1] w-5 rounded-r-2xl bg-surface to-transparent lg:hidden"
             aria-hidden
           />
           <div className="overflow-x-auto overscroll-x-contain [-webkit-overflow-scrolling:touch]">
             <table className="w-full min-w-[720px] text-left text-sm">
-              <thead className="border-b border-zinc-200 bg-zinc-50/90 text-xs font-semibold uppercase tracking-wide text-fg-muted dark:border-zinc-800 dark:bg-zinc-900/60 dark:text-zinc-400">
+              <thead className="border-b border-border bg-bg-subtle/90 text-xs font-semibold text-fg-muted">
                 <tr>
                   <th className="px-4 py-3">Medio</th>
                   <th className="px-4 py-3">Espectro</th>
@@ -307,21 +307,21 @@ export default async function HistoriaPage(props: PageProps) {
                   <th className="px-4 py-3">Publicación</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800">
+              <tbody className="divide-y divide-border">
                 {artsBySpectrum.map((a) => {
                   const m = medioMap.get(a.medio_id);
                   return (
-                    <tr key={a.id} className="bg-white dark:bg-zinc-950/20">
+                    <tr key={a.id} className="bg-surface">
                       <td className="px-4 py-3">
                         {m?.slug ? (
                           <Link
                             href={`/medios/${m.slug}`}
-                            className="font-semibold text-zinc-900 hover:text-fg hover:underline dark:text-zinc-100"
+                            className="font-semibold text-fg hover:text-fg hover:underline"
                           >
                             {m.nombre}
                           </Link>
                         ) : (
-                          <span className="font-semibold text-zinc-900 dark:text-zinc-100">
+                          <span className="font-semibold text-fg">
                             {m?.nombre ?? "—"}
                           </span>
                         )}
@@ -329,7 +329,7 @@ export default async function HistoriaPage(props: PageProps) {
                       <td className="px-4 py-3">
                         <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-2">
                           {m?.sesgo ? <SesgoPill sesgo={m.sesgo} /> : null}
-                          <span className="text-xs text-fg-muted dark:text-zinc-400">
+                          <span className="text-xs text-fg-muted">
                             {m?.sesgo ?? "—"}
                           </span>
                         </div>
@@ -338,12 +338,12 @@ export default async function HistoriaPage(props: PageProps) {
                         <a
                           href={a.url}
                           data-ev="outbound_click"
-                          data-ev-medio={m?.nombre}
-                          data-ev-lado={m?.sesgo ? sesgoLabelShort(m.sesgo) : undefined}
-                          data-ev-historia-id={id}
+                          data-ev-outlet={m?.nombre}
+                          data-ev-bias-side={m?.sesgo ? sesgoLabelShort(m.sesgo) : undefined}
+                          data-ev-item-id={id}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="font-medium text-emerald-800 hover:underline dark:text-emerald-200"
+                          className="font-medium text-accent-text hover:underline"
                         >
                           {a.titulo}
                         </a>
@@ -362,19 +362,19 @@ export default async function HistoriaPage(props: PageProps) {
 
       <section className="mb-12 grid gap-10 lg:grid-cols-2">
         <div>
-          <h2 className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-fg-muted dark:text-zinc-400">
+          <h2 className="mb-4 text-xs font-semibold text-fg-muted">
             Cronología
           </h2>
-          <ol className="relative space-y-6 border-l border-emerald-200/80 pl-6 dark:border-emerald-900/45">
+          <ol className="relative space-y-6 border-l border-border/80 pl-6">
             {artsBySpectrum.map((a) => {
               const m = medioMap.get(a.medio_id);
               return (
                 <li key={a.id} className="relative">
-                  <div className="absolute -left-[25px] mt-1.5 h-3 w-3 rounded-full border-2 border-white bg-emerald-500 shadow-sm dark:border-zinc-950 dark:bg-emerald-400" />
-                  <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                  <div className="absolute -left-[25px] mt-1.5 h-3 w-3 rounded-full border-2 border-surface bg-accent shadow-sm" />
+                  <p className="text-sm font-semibold text-fg">
                     {m?.nombre} · {formatDateTimeEs(a.fecha_pub)}
                   </p>
-                  <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+                  <p className="mt-1 text-sm text-fg-muted">
                     {a.titulo}
                   </p>
                 </li>
@@ -383,12 +383,12 @@ export default async function HistoriaPage(props: PageProps) {
           </ol>
         </div>
         <div>
-          <h2 className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-fg-muted dark:text-zinc-400">
+          <h2 className="mb-4 text-xs font-semibold text-fg-muted">
             Ausencia de cobertura
           </h2>
-          <p className="mb-4 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+          <p className="mb-4 text-sm leading-relaxed text-fg-muted">
             Medios del catálogo sin artículo enlazado a esta historia. Es una{" "}
-            <strong className="text-zinc-800 dark:text-zinc-200">
+            <strong className="text-fg">
               señal de cobertura
             </strong>
             , no una explicación de motivos editoriales.
@@ -402,11 +402,11 @@ export default async function HistoriaPage(props: PageProps) {
               {ausencias.map((m) => (
                 <li
                   key={m.id}
-                  className="flex items-center justify-between rounded-xl border border-zinc-200/90 bg-zinc-50/90 px-4 py-3 dark:border-zinc-800 dark:bg-zinc-900/50"
+                  className="flex items-center justify-between rounded-xl border border-border/90 bg-bg-subtle/90 px-4 py-3"
                 >
                   <Link
                     href={`/medios/${m.slug}`}
-                    className="font-semibold text-zinc-900 hover:text-fg hover:underline dark:text-zinc-100"
+                    className="font-semibold text-fg hover:text-fg hover:underline"
                   >
                     {m.nombre}
                   </Link>

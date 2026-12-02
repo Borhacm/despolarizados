@@ -48,7 +48,7 @@ export function HistoriaShareModal({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-modal flex items-end justify-center bg-zinc-950/55 p-4 pb-[max(1rem,env(safe-area-inset-bottom))] backdrop-blur-[2px] sm:items-center sm:pb-4 dark:bg-black/65"
+      className="fixed inset-0 z-modal flex items-end justify-center bg-overlay p-4 pb-[max(1rem,env(safe-area-inset-bottom))] backdrop-blur-[2px] sm:items-center sm:pb-4"
       role="presentation"
       onClick={onClose}
     >
@@ -56,13 +56,13 @@ export function HistoriaShareModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby={labelId}
-        className="max-h-[min(90dvh,calc(100vh-2rem-env(safe-area-inset-bottom)))] w-full max-w-md overflow-y-auto overscroll-contain rounded-2xl border border-zinc-200 bg-white p-5 shadow-2xl dark:border-zinc-700 dark:bg-zinc-900"
+        className="max-h-[min(90dvh,calc(100vh-2rem-env(safe-area-inset-bottom)))] w-full max-w-md overflow-y-auto overscroll-contain rounded-2xl border border-border bg-surface p-5 shadow-overlay"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="mb-4 flex items-start justify-between gap-3">
           <h2
             id={labelId}
-            className="min-w-0 flex-1 text-lg font-semibold tracking-tight text-zinc-900 dark:text-zinc-50"
+            className="min-w-0 flex-1 text-lg font-semibold tracking-tight text-fg"
           >
             Compartir
           </h2>
@@ -70,7 +70,7 @@ export function HistoriaShareModal({
             ref={closeRef}
             type="button"
             onClick={onClose}
-            className="-mr-1 inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-lg p-1.5 text-fg-muted transition hover:bg-zinc-100 hover:text-zinc-900 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+            className="-mr-1 inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-lg p-1.5 text-fg-muted transition hover:bg-surface-hover hover:text-fg"
             aria-label="Cerrar"
           >
             <svg

@@ -16,11 +16,11 @@ type MedioRow = { nombre: string; slug: string; sesgo: string; ownership: string
 
 const LADOS = ["Izquierda", "Centro", "Derecha"] as const;
 
-const h2 = "mt-12 text-xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50";
-const p = "mt-3 leading-relaxed text-zinc-700 dark:text-zinc-300";
-const li = "leading-relaxed text-zinc-700 dark:text-zinc-300";
+const h2 = "mt-12 text-xl font-semibold tracking-tight text-fg";
+const p = "mt-3 leading-relaxed text-fg-secondary";
+const li = "leading-relaxed text-fg-secondary";
 const link =
-  "font-medium text-accent-text underline decoration-emerald-300/70 underline-offset-2 hover:text-fg";
+  "font-medium text-accent-text underline decoration-accent/40 underline-offset-2 hover:text-fg";
 
 export default async function MetodologiaPage() {
   const supabase = createPublicClient();
@@ -45,10 +45,10 @@ export default async function MetodologiaPage() {
 
   return (
     <main id="main" tabIndex={-1} className="mx-auto w-full max-w-3xl flex-1 overflow-x-clip px-4 py-10 sm:px-6">
-      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent-text">
+      <p className="text-xs font-semibold text-accent-text">
         Cómo funciona
       </p>
-      <h1 className="mt-2 text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-4xl">
+      <h1 className="mt-2 text-3xl font-bold tracking-tight text-fg sm:text-4xl">
         Metodología
       </h1>
       <p className={p}>
@@ -98,9 +98,9 @@ export default async function MetodologiaPage() {
         más lados del espectro la cubren.
       </p>
       <p className={p}>
-        <strong className="text-zinc-900 dark:text-zinc-100">Historia destacada:</strong> la
+        <strong className="text-fg">Historia destacada:</strong> la
         más reciente cubierta por al menos 3 medios de al menos 2 lados.{" "}
-        <strong className="text-zinc-900 dark:text-zinc-100">Ángulo muerto:</strong> historias
+        <strong className="text-fg">Ángulo muerto:</strong> historias
         de la última semana con 4 medios o más en las que un lado supone el 10 % o menos de la
         cobertura y el contrario al menos el 25 %.
       </p>
@@ -125,17 +125,17 @@ export default async function MetodologiaPage() {
       <div className="mt-4 grid gap-6 sm:grid-cols-3">
         {LADOS.map((lado) => (
           <section key={lado}>
-            <h3 className="text-sm font-semibold uppercase tracking-wide text-fg-muted dark:text-zinc-400">
+            <h3 className="text-sm font-semibold text-fg-muted">
               {lado} ({porLado.get(lado)?.length ?? 0})
             </h3>
             <ul className="mt-2 space-y-1.5 text-sm">
               {(porLado.get(lado) ?? []).map((m) => (
-                <li key={m.slug} className="text-zinc-700 dark:text-zinc-300">
+                <li key={m.slug} className="text-fg-secondary">
                   <Link href={`/medios/${m.slug}`} className="hover:underline">
                     {m.nombre}
                   </Link>
                   {m.ownership ? (
-                    <span className="block text-xs text-fg-muted dark:text-zinc-400">
+                    <span className="block text-xs text-fg-muted">
                       {m.ownership}
                     </span>
                   ) : null}

@@ -19,7 +19,7 @@ export function MergeHistoriasForm() {
       <div>
         <label
           htmlFor="adminSecret"
-          className="block text-sm font-medium text-zinc-800 dark:text-zinc-200"
+          className="block text-sm font-medium text-fg"
         >
           Clave (ADMIN_SECRET o CRON_SECRET)
         </label>
@@ -29,18 +29,18 @@ export function MergeHistoriasForm() {
           type="password"
           required
           autoComplete="off"
-          className="mt-2 w-full rounded-xl border border-zinc-200 bg-white px-3 py-2 text-base dark:border-zinc-700 dark:bg-zinc-950 sm:text-sm"
+          className="mt-2 w-full rounded-xl border border-border bg-surface px-3 py-2 text-base sm:text-sm"
         />
       </div>
 
       <div>
         <label
           htmlFor="targetHistoriaId"
-          className="block text-sm font-medium text-zinc-800 dark:text-zinc-200"
+          className="block text-sm font-medium text-fg"
         >
           Historia que conservas (destino)
         </label>
-        <p className="mt-1 text-xs text-fg-muted dark:text-zinc-400">
+        <p className="mt-1 text-xs text-fg-muted">
           UUID de la página que quieres mantener (p. ej. copiado de la URL{" "}
           <code className="font-mono">/historia/[id]</code>).
         </p>
@@ -50,18 +50,18 @@ export function MergeHistoriasForm() {
           type="text"
           required
           placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
-          className="mt-2 w-full rounded-xl border border-zinc-200 bg-white px-3 py-2 font-mono text-base dark:border-zinc-700 dark:bg-zinc-950 sm:text-sm"
+          className="mt-2 w-full rounded-xl border border-border bg-surface px-3 py-2 font-mono text-base sm:text-sm"
         />
       </div>
 
       <div>
         <label
           htmlFor="sourceHistoriaId"
-          className="block text-sm font-medium text-zinc-800 dark:text-zinc-200"
+          className="block text-sm font-medium text-fg"
         >
           Historia que se fusiona y elimina (origen)
         </label>
-        <p className="mt-1 text-xs text-fg-muted dark:text-zinc-400">
+        <p className="mt-1 text-xs text-fg-muted">
           Todos sus artículos pasan al destino; esta fila se borra.
         </p>
         <input
@@ -70,18 +70,18 @@ export function MergeHistoriasForm() {
           type="text"
           required
           placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
-          className="mt-2 w-full rounded-xl border border-zinc-200 bg-white px-3 py-2 font-mono text-base dark:border-zinc-700 dark:bg-zinc-950 sm:text-sm"
+          className="mt-2 w-full rounded-xl border border-border bg-surface px-3 py-2 font-mono text-base sm:text-sm"
         />
       </div>
 
       {state && !state.ok ? (
-        <p className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800 dark:border-red-900 dark:bg-red-950/40 dark:text-red-200">
+        <p className="rounded-xl border border-danger bg-danger-soft px-3 py-2 text-sm text-danger-text">
           {state.error}
         </p>
       ) : null}
 
       {state && state.ok ? (
-        <div className="rounded-xl border border-teal-200 bg-teal-50 px-3 py-3 text-sm text-teal-950 dark:border-teal-900 dark:bg-teal-950/40 dark:text-teal-100">
+        <div className="rounded-xl border border-border bg-accent-soft px-3 py-3 text-sm text-accent-text">
           <p className="font-medium">Fusión correcta</p>
           <ul className="mt-2 list-inside list-disc space-y-1 font-mono text-xs">
             <li>Artículos movidos: {state.articlesMoved}</li>

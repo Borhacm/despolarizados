@@ -32,7 +32,7 @@ export function FollowMedioButton({
 
   const toggle = useCallback(async () => {
     setPending(true);
-    track("follow_medio", { medio: slug, accion: following ? "dejar" : "seguir" });
+    track("follow_medio", { outlet: slug, action: following ? "unfollow" : "follow" });
     try {
       if (accountMode) {
         const res = await fetch("/api/feed/follow", {
@@ -77,8 +77,8 @@ export function FollowMedioButton({
       disabled={pending}
       className={`w-full min-h-[48px] rounded-xl px-4 py-2.5 text-sm font-semibold transition sm:w-auto sm:min-h-0 sm:py-2 ${
         following
-          ? "border border-emerald-600 bg-emerald-50 text-emerald-950 hover:bg-emerald-100/90 dark:border-emerald-500 dark:bg-emerald-950/45 dark:text-emerald-100"
-          : "border border-zinc-300 bg-white text-zinc-900 hover:bg-zinc-50 dark:border-zinc-600 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800"
+          ? "border border-accent bg-accent-soft text-accent-text hover:bg-accent-soft/90"
+          : "border border-border-strong bg-surface text-fg hover:bg-bg-subtle"
       }`}
     >
       {pending ? "…" : following ? "Siguiendo" : "Seguir en Para ti"}

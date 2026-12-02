@@ -9,18 +9,18 @@ export const metadata = {
 export default function LoginPage() {
   return (
     <main id="main" tabIndex={-1} className="mx-auto max-w-md flex-1 overflow-x-clip px-4 py-12 sm:px-6 sm:py-16">
-      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent-text">
+      <p className="text-xs font-semibold text-accent-text">
         Cuenta
       </p>
-      <h1 className="mt-2 text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-3xl">
+      <h1 className="mt-2 text-2xl font-bold tracking-tight text-fg sm:text-3xl">
         Entrar con correo
       </h1>
-      <p className="mt-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+      <p className="mt-3 text-sm leading-relaxed text-fg-muted">
         Te enviamos un enlace de acceso (sin contraseña). La sesión queda en este
         navegador y tu selección de medios en <strong>Para ti</strong> se guarda
         en tu cuenta.
       </p>
-      <div className="mt-8 rounded-2xl border border-emerald-200/60 bg-white p-6 shadow-sm dark:border-emerald-900/40 dark:bg-zinc-950/60">
+      <div className="mt-8 rounded-2xl border border-border/60 bg-surface p-6 shadow-sm">
         <LoginForm />
       </div>
       <p className="mt-6 text-center text-sm">

@@ -20,7 +20,7 @@ function formatWhen(iso: string | null): string {
 /** Misma huella que una foto para alinear filas del listado. */
 function MediaPlaceholder() {
   return (
-    <div className="flex h-full w-full flex-col items-start justify-center gap-1 bg-gradient-to-br from-zinc-100 to-zinc-200/90 px-3 py-2 text-zinc-400 dark:from-zinc-800 dark:to-zinc-900 dark:text-zinc-500">
+    <div className="flex h-full w-full flex-col items-start justify-center gap-1 bg-surface-hover px-3 py-2 text-fg-subtle">
       <svg
         className="h-8 w-8 opacity-60"
         viewBox="0 0 24 24"
@@ -33,7 +33,7 @@ function MediaPlaceholder() {
         <circle cx="8.5" cy="11" r="1.5" fill="currentColor" stroke="none" />
         <path d="m21 15-5-5-4 4-2-2-4 4" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
-      <span className="text-[10px] font-medium uppercase tracking-wide">
+      <span className="text-xs font-medium">
         Sin imagen
       </span>
     </div>
@@ -67,11 +67,11 @@ export function StoryCard({
 
   const splitMediaShell =
     isFeatured && isSplit
-      ? "relative w-full shrink-0 overflow-hidden rounded-lg bg-zinc-100 dark:bg-zinc-900 aspect-[21/9] sm:aspect-auto sm:min-h-[200px] md:min-h-[260px]"
-      : "relative w-full shrink-0 overflow-hidden rounded-lg bg-zinc-100 dark:bg-zinc-900 aspect-[4/3] sm:aspect-auto sm:h-[152px] sm:w-56 md:w-64";
+      ? "relative w-full shrink-0 overflow-hidden rounded-lg bg-surface-hover aspect-[21/9] sm:aspect-auto sm:min-h-[200px] md:min-h-[260px]"
+      : "relative w-full shrink-0 overflow-hidden rounded-lg bg-surface-hover aspect-[4/3] sm:aspect-auto sm:h-[152px] sm:w-56 md:w-64";
 
   const stackMediaShell =
-    "relative aspect-[2/1] w-full overflow-hidden bg-zinc-100 dark:bg-zinc-900";
+    "relative aspect-[2/1] w-full overflow-hidden bg-surface-hover";
 
   /** El padding horizontal lo lleva el `Link` en split para alinear foto y texto. */
   const bodySplit = isFeatured
@@ -83,13 +83,13 @@ export function StoryCard({
     : "flex flex-col gap-3 p-5";
 
   const titleClass = isFeatured
-    ? "line-clamp-4 text-balance text-2xl font-bold leading-tight tracking-tight text-zinc-900 group-hover:text-emerald-900 dark:text-zinc-50 dark:group-hover:text-emerald-200 sm:text-3xl"
+    ? "line-clamp-4 text-balance text-2xl font-bold leading-tight tracking-tight text-fg group-hover:text-accent-text sm:text-3xl"
     : isSplit
-      ? "line-clamp-3 text-xl font-bold leading-snug tracking-tight text-zinc-900 group-hover:text-emerald-900 dark:text-zinc-50 dark:group-hover:text-emerald-200"
-      : "line-clamp-3 text-lg font-semibold leading-snug text-zinc-900 group-hover:text-emerald-900 dark:text-zinc-50 dark:group-hover:text-emerald-200";
+      ? "line-clamp-3 text-xl font-bold leading-snug tracking-tight text-fg group-hover:text-accent-text"
+      : "line-clamp-3 text-lg font-semibold leading-snug text-fg group-hover:text-accent-text";
 
   const summaryClass =
-    "line-clamp-3 min-h-0 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 sm:min-h-[4.25rem]";
+    "line-clamp-3 min-h-0 text-sm leading-relaxed text-fg-muted sm:min-h-[4.25rem]";
 
   const mediaBlock =
     isSplit ? (
@@ -138,17 +138,17 @@ export function StoryCard({
   // Medición: qué tipo de tarjeta lleva a abrir historias (ver src/lib/analytics.ts).
   const evProps = {
     "data-ev": "story_open",
-    "data-ev-historia-id": h.id,
-    "data-ev-tipo": isFeatured ? "destacada" : blindspotHint ? "angulo_muerto" : "lista",
+    "data-ev-item-id": h.id,
+    "data-ev-card-type": isFeatured ? "destacada" : blindspotHint ? "angulo_muerto" : "lista",
   };
 
   const dateRow = (
-    <div className="flex min-h-[1.25rem] w-full min-w-0 items-center justify-between gap-2 text-xs text-fg-muted dark:text-zinc-400">
+    <div className="flex min-h-[1.25rem] w-full min-w-0 items-center justify-between gap-2 text-xs text-fg-muted">
       <div className="min-w-0 shrink">
         <Link
           {...evProps}
           href={href}
-          className="block min-w-0 hover:text-emerald-700 dark:hover:text-emerald-300"
+          className="block min-w-0 hover:text-accent-text"
         >
           {h.ultima_pub ? (
             <time dateTime={h.ultima_pub}>{formatWhen(h.ultima_pub)}</time>
@@ -170,12 +170,12 @@ export function StoryCard({
   const mainBlock = (
     <>
       {blindspotHint ? (
-        <p className="min-h-[1.25rem] text-xs font-semibold uppercase tracking-wide text-amber-700 dark:text-amber-400">
+        <p className="min-h-[1.25rem] text-xs font-semibold text-warning-text">
           Apenas cubierta por la {blindspotHint.missingSide} ({blindspotHint.pct} %)
         </p>
       ) : null}
       {isFeatured ? (
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent-text">
+        <p className="text-xs font-semibold text-accent-text">
           Historia destacada
         </p>
       ) : null}
@@ -192,7 +192,7 @@ export function StoryCard({
       >
         <div className="flex min-w-0 shrink-0 flex-wrap items-center gap-2">
           <span className="inline-flex items-center">{compareCta}</span>
-          <span className="inline-flex rounded-md border border-zinc-200/90 bg-zinc-50 px-2.5 py-0.5 text-xs font-semibold tabular-nums text-zinc-700 dark:border-zinc-700 dark:bg-zinc-900/80 dark:text-zinc-200">
+          <span className="inline-flex rounded-md border border-border/90 bg-bg-subtle px-2.5 py-0.5 text-xs font-semibold tabular-nums text-fg-secondary">
             {h.medio_count} medios · {h.article_count} artículos
           </span>
         </div>
@@ -270,10 +270,10 @@ export function StoryCard({
     <article
       className={
         isFeatured
-          ? "group overflow-hidden rounded-2xl border border-emerald-200/80 bg-white shadow-[0_12px_40px_-12px_rgba(15,23,42,0.12)] ring-1 ring-emerald-100/90 transition hover:border-emerald-300/90 hover:shadow-[0_16px_48px_-12px_rgba(15,23,42,0.16)] dark:border-emerald-900/45 dark:bg-zinc-950/60 dark:ring-emerald-950/30 dark:hover:border-emerald-700/60"
+          ? "group overflow-hidden rounded-2xl border border-border/80 bg-surface shadow-[0_12px_40px_-12px_rgba(15,23,42,0.12)] ring-1 ring-focus/90 transition hover:border-border/90 hover:shadow-[0_16px_48px_-12px_rgba(15,23,42,0.16)]"
           : layout === "split"
-            ? "group overflow-hidden rounded-xl border border-zinc-200/90 bg-white shadow-sm transition hover:border-emerald-200/90 hover:shadow-md dark:border-zinc-800 dark:bg-zinc-950/50 dark:hover:border-emerald-800/50"
-            : "group overflow-hidden rounded-xl border border-zinc-200/90 bg-white shadow-sm transition hover:border-emerald-200/90 hover:shadow-md dark:border-zinc-800 dark:bg-zinc-950/50 dark:hover:border-emerald-800/50"
+            ? "group overflow-hidden rounded-xl border border-border/90 bg-surface shadow-sm transition hover:border-border/90 hover:shadow-md"
+            : "group overflow-hidden rounded-xl border border-border/90 bg-surface shadow-sm transition hover:border-border/90 hover:shadow-md"
       }
     >
       <div className={outerClass}>{inner}</div>
