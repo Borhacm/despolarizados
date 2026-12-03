@@ -49,6 +49,8 @@ export function ThemeToggle() {
       title={isDark ? "Cambiar a tema claro" : "Cambiar a tema oscuro"}
       aria-label={isDark ? "Activar tema claro" : "Activar tema oscuro"}
       data-current-theme={theme}
+      data-ev="theme_change"
+      data-ev-to={isDark ? "light" : "dark"}
     >
       {!mounted ? (
         <span className="block h-5 w-5" aria-hidden />
