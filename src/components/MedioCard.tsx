@@ -20,10 +20,10 @@ export function MedioCard({ m }: { m: Medio }) {
   const hue = esCentro
     ? "from-zinc-300/95 to-zinc-500/85 dark:from-zinc-600/90 dark:to-zinc-800/90"
     : pos < 40
-      ? "from-rose-400/90 to-rose-600/80"
+      ? "from-spectrum-left/90 to-spectrum-left"
       : pos > 60
-        ? "from-sky-400/90 to-sky-600/80"
-        : "from-teal-400/90 to-emerald-600/80";
+        ? "from-spectrum-right/90 to-spectrum-right"
+        : "from-spectrum-center/90 to-spectrum-center";
 
   const cardHover = esCentro
     ? "hover:border-zinc-300/90 hover:shadow-md dark:hover:border-zinc-600/50"
@@ -56,7 +56,7 @@ export function MedioCard({ m }: { m: Medio }) {
             >
               {m.nombre}
             </h2>
-            <p className="mt-1 line-clamp-2 text-sm text-zinc-500 dark:text-zinc-400">
+            <p className="mt-1 line-clamp-2 text-sm text-fg-muted dark:text-zinc-400">
               {m.ownership ?? "Propiedad no indicada"}
             </p>
           </div>

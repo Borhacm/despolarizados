@@ -77,7 +77,7 @@ function NavAuth() {
     return (
       <div className="flex max-w-[min(100%,12rem)] items-center gap-2">
         <span
-          className="hidden truncate text-xs text-zinc-500 dark:text-zinc-400 sm:inline"
+          className="hidden truncate text-xs text-fg-muted dark:text-zinc-400 sm:inline"
           title={userEmail}
         >
           {userEmail}
@@ -141,7 +141,7 @@ export function Nav() {
   }, [router]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-zinc-200/90 bg-white/90 pt-[env(safe-area-inset-top)] shadow-[0_1px_0_rgba(15,23,42,0.04)] backdrop-blur-md dark:border-zinc-800 dark:bg-zinc-950/90 dark:shadow-[0_1px_0_rgba(0,0,0,0.35)]">
+    <header className="sticky top-0 z-sticky border-b border-zinc-200/90 bg-white/90 pt-[env(safe-area-inset-top)] shadow-[0_1px_0_rgba(15,23,42,0.04)] backdrop-blur-md dark:border-zinc-800 dark:bg-zinc-950/90 dark:shadow-[0_1px_0_rgba(0,0,0,0.35)]">
       <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-6">
         <div className="flex min-w-0 items-center justify-between gap-3">
           <Link
@@ -156,10 +156,10 @@ export function Nav() {
               <span className="block truncate bg-gradient-to-br from-zinc-900 via-zinc-800 to-zinc-700 bg-clip-text text-lg font-extrabold tracking-tight text-transparent dark:from-zinc-50 dark:via-zinc-100 dark:to-zinc-300 sm:text-xl">
                 Despolarizados
               </span>
-              <span className="mt-0.5 block text-xs font-medium leading-snug text-zinc-500 sm:hidden dark:text-zinc-400">
+              <span className="mt-0.5 block text-xs font-medium leading-snug text-fg-muted sm:hidden dark:text-zinc-400">
                 Noticias con contexto
               </span>
-              <span className="mt-1 hidden max-w-[min(100%,20rem)] text-pretty text-sm font-medium leading-snug text-zinc-500 dark:text-zinc-400 sm:block">
+              <span className="mt-1 hidden max-w-[min(100%,20rem)] text-pretty text-sm font-medium leading-snug text-fg-muted dark:text-zinc-400 sm:block">
                 Agregador de noticias para evitar sesgos
               </span>
             </span>

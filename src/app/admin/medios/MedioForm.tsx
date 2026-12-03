@@ -18,7 +18,7 @@ export function MedioForm() {
         >
           Clave de administración
         </label>
-        <p className="mt-1 text-xs text-zinc-500">
+        <p className="mt-1 text-xs text-fg-muted">
           Mismo valor que <code className="rounded bg-zinc-100 px-1 dark:bg-zinc-800">ADMIN_SECRET</code> o{" "}
           <code className="rounded bg-zinc-100 px-1 dark:bg-zinc-800">CRON_SECRET</code> en el servidor.
         </p>

@@ -16,7 +16,7 @@ export function MediosEmptyState() {
           Abre el <strong>SQL Editor</strong> de tu proyecto en{" "}
           <a
             href="https://supabase.com/dashboard"
-            className="font-medium text-emerald-700 underline decoration-emerald-300/70 underline-offset-2 hover:text-emerald-900 dark:text-emerald-400"
+            className="font-medium text-accent-text underline decoration-emerald-300/70 underline-offset-2 hover:text-fg"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -42,7 +42,7 @@ export function MediosEmptyState() {
           Recarga esta página. Opcional: añade más desde{" "}
           <Link
             href={ADMIN_HUB_PATH}
-            className="font-medium text-emerald-700 underline decoration-emerald-300/70 underline-offset-2 hover:text-emerald-900 dark:text-emerald-400"
+            className="font-medium text-accent-text underline decoration-emerald-300/70 underline-offset-2 hover:text-fg"
           >
             acceso interno → medios
           </Link>
@@ -50,7 +50,7 @@ export function MediosEmptyState() {
         </li>
       </ol>
 
-      <p className="mt-6 text-xs text-zinc-500 dark:text-zinc-500">
+      <p className="mt-6 text-xs text-fg-muted dark:text-zinc-500">
         Si el seed falla por duplicados, el script usa{" "}
         <code className="font-mono">ON CONFLICT (slug) DO UPDATE</code> y debería
         actualizar filas existentes.

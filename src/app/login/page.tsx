@@ -8,8 +8,8 @@ export const metadata = {
 
 export default function LoginPage() {
   return (
-    <main className="mx-auto max-w-md flex-1 overflow-x-clip px-4 py-12 sm:px-6 sm:py-16">
-      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-700 dark:text-emerald-400">
+    <main id="main" tabIndex={-1} className="mx-auto max-w-md flex-1 overflow-x-clip px-4 py-12 sm:px-6 sm:py-16">
+      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent-text">
         Cuenta
       </p>
       <h1 className="mt-2 text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-3xl">
@@ -26,7 +26,7 @@ export default function LoginPage() {
       <p className="mt-6 text-center text-sm">
         <Link
           href="/feed"
-          className="font-semibold text-emerald-700 hover:underline dark:text-emerald-400"
+          className="font-semibold text-accent-text hover:underline"
         >
           ← Volver a Para ti
         </Link>

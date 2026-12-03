@@ -84,7 +84,7 @@ export function TrendingChips({
           <div className="flex min-w-0 flex-1 items-center gap-3">
             {headingBlock}
           </div>
-          <DisclosureChevron className="h-5 w-5 shrink-0 text-emerald-700 transition-transform duration-200 group-open:rotate-180 dark:text-emerald-300" />
+          <DisclosureChevron className="h-5 w-5 shrink-0 text-accent-text transition-transform duration-200 group-open:rotate-180" />
         </summary>
         <div className="border-t border-emerald-200/50 px-4 pb-4 pt-0 dark:border-emerald-900/35 sm:px-6">
           {chipList}

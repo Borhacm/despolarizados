@@ -6,10 +6,10 @@ export function SesgoPill({ sesgo }: { sesgo: string }) {
   const p = short.toLowerCase();
   const cls =
     p === "izquierda"
-      ? "bg-rose-100 text-rose-900 ring-rose-200/80 dark:bg-rose-950/60 dark:text-rose-100 dark:ring-rose-800"
+      ? "bg-spectrum-left-soft text-spectrum-left-text ring-spectrum-left/35"
       : p === "derecha"
-        ? "bg-sky-100 text-sky-950 ring-sky-200/80 dark:bg-sky-950/50 dark:text-sky-100 dark:ring-sky-800"
-        : "bg-zinc-200 text-zinc-800 ring-zinc-300/80 dark:bg-zinc-800 dark:text-zinc-100 dark:ring-zinc-600";
+        ? "bg-spectrum-right-soft text-spectrum-right-text ring-spectrum-right/35"
+        : "bg-spectrum-center-soft text-spectrum-center-text ring-spectrum-center/35";
 
   return (
     <span

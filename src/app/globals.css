@@ -1,32 +1,45 @@
 @import "tailwindcss";
+/* Sistema de diseño compartido (@bocalma/ds): tokens por tema, utilidades y componentes. */
+@import "@bocalma/ds/tokens.css";
+@import "@bocalma/ds/tailwind-v4.css";
+@import "@bocalma/ds/components.css" layer(components);
 
 /* Tema oscuro por clase en <html class="dark"> (toggle de usuario, no solo sistema) */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Inspiración Ground News: fondo neutro frío, acento verde, alto contraste tipográfico */
+/*
+ * Variables propias, ahora alias de los tokens del DS (tema despolarizados, claro/oscuro con .dark).
+ * Acento: emerald-700 en claro y emerald-400 con texto oscuro en oscuro (AA en ambos).
+ */
 :root {
-  --background: #e8eaed;
-  --foreground: #0f172a;
-  --surface: #ffffff;
-  --accent: #059669;
-  --accent-muted: #ecfdf5;
+  --background: var(--ds-color-bg);
+  --foreground: var(--ds-color-fg);
+  --surface: var(--ds-color-surface);
+  --accent: var(--ds-color-accent);
+  --accent-muted: var(--ds-color-accent-soft);
   --border-subtle: rgba(15, 23, 42, 0.08);
 }
 
 .dark {
-  --background: #09090b;
-  --foreground: #fafafa;
-  --surface: #18181b;
-  --accent: #34d399;
-  --accent-muted: rgba(16, 185, 129, 0.12);
   --border-subtle: rgba(255, 255, 255, 0.08);
+}
+
+/* Fuentes de next/font (layout.tsx) enlazadas con los tokens del tema. */
+[data-theme="despolarizados"] {
+  --ds-font-display: var(--font-display), Georgia, "Times New Roman", serif;
+  --ds-font-body: var(--font-body), system-ui, sans-serif;
+  --ds-font-mono: var(--font-mono), ui-monospace, monospace;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+}
+
+/* Titulares con la serif editorial; el texto de lectura e interfaz sigue en sans. */
+h1,
+h2 {
+  font-family: var(--ds-font-display);
 }
 
 html {
@@ -37,7 +50,7 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  font-family: var(--ds-font-body);
   padding-left: env(safe-area-inset-left, 0px);
   padding-right: env(safe-area-inset-right, 0px);
 }

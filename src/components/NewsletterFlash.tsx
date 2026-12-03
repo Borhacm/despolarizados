@@ -59,7 +59,7 @@ function Banner({ param }: { param: keyof typeof MESSAGES }) {
 
   return (
     <div
-      className="pointer-events-none fixed inset-x-0 top-[calc(env(safe-area-inset-top,0px)+9rem)] z-[60] flex justify-center px-4 sm:top-[calc(4rem+env(safe-area-inset-top,0px))]"
+      className="pointer-events-none fixed inset-x-0 top-[calc(env(safe-area-inset-top,0px)+9rem)] z-toast flex justify-center px-4 sm:top-[calc(4rem+env(safe-area-inset-top,0px))]"
       role="status"
     >
       <div

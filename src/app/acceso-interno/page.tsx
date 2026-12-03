@@ -9,9 +9,9 @@ export const metadata: Metadata = {
 
 export default function AccesoInternoPage() {
   return (
-    <main className="mx-auto max-w-lg flex-1 overflow-x-clip px-4 py-12 sm:px-6 sm:py-16">
+    <main id="main" tabIndex={-1} className="mx-auto max-w-lg flex-1 overflow-x-clip px-4 py-12 sm:px-6 sm:py-16">
       <div className="rounded-2xl border border-zinc-200 bg-[var(--surface)] p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-950/40 sm:p-8">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400">
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-fg-muted dark:text-zinc-400">
           Uso interno
         </p>
         <h1 className="mt-2 text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-2xl">
@@ -63,10 +63,10 @@ export default function AccesoInternoPage() {
             </Link>
           </li>
         </ul>
-        <p className="mt-8 text-center text-xs text-zinc-500 dark:text-zinc-500">
+        <p className="mt-8 text-center text-xs text-fg-muted dark:text-zinc-500">
           <Link
             href="/"
-            className="font-medium text-emerald-700 underline decoration-emerald-300/70 underline-offset-2 hover:text-emerald-900 dark:text-emerald-400"
+            className="font-medium text-accent-text underline decoration-emerald-300/70 underline-offset-2 hover:text-fg"
           >
             Volver al inicio
           </Link>

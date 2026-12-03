@@ -19,6 +19,7 @@
     "limpiar:entidades": "node --import tsx scripts/limpiar-entidades.ts"
   },
   "dependencies": {
+    "@bocalma/ds": "file:vendor/bocalma-ds-0.1.0.tgz",
     "@supabase/ssr": "^0.10.2",
     "@supabase/supabase-js": "^2.103.0",
     "dotenv": "^17.4.2",

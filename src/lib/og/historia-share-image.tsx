@@ -1,5 +1,6 @@
 /** JSX para ImageResponse (@vercel/og): misma fuente visual OG + variante vertical Stories. */
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { dsDark } from "@/lib/ds-tokens";
 import { getAppBaseUrl } from "@/lib/app-base-url";
 import type { CoverageMix } from "@/lib/coverage-mix";
 import {
@@ -12,12 +13,12 @@ export const STORY_SIZE = { width: 1080, height: 1920 } as const;
 /** 4:5 — carrusel Instagram (feed); Graph API acepta JPG/PNG por URL pública. */
 export const INSTAGRAM_FEED_SIZE = { width: 1080, height: 1350 } as const;
 
-const TEXT = "#fafafa";
-const MUTED = "#a1a1aa";
-const ROSE = "#f43f5e";
-const ZINC_BAR = "#71717a";
-const SKY = "#0ea5e9";
-const ACCENT = "#34d399";
+const TEXT = dsDark.color.fg;
+const MUTED = dsDark.color["fg-muted"];
+const ROSE = dsDark.spectrum.left;
+const ZINC_BAR = dsDark.spectrum.center;
+const SKY = dsDark.spectrum.right;
+const ACCENT = dsDark.color.accent;
 
 export function truncateTitle(t: string, max = 132): string {
   const s = t.trim();

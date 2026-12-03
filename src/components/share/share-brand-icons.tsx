@@ -99,7 +99,7 @@ export function IconShareSystem({
 }) {
   return (
     <svg
-      className={`${className} text-emerald-700 dark:text-emerald-300`}
+      className={`${className} text-accent-text`}
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"

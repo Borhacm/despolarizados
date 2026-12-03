@@ -310,13 +310,13 @@ export function HistoriaShareOptions({
   return (
     <div className={variant === "modal" ? "space-y-4" : "space-y-3"}>
       {feedback ? (
-        <p className="text-xs font-medium text-emerald-700 dark:text-emerald-300">
+        <p className="text-xs font-medium text-accent-text">
           {feedback}
         </p>
       ) : null}
 
       {error ? (
-        <p className="text-xs font-medium text-red-600 dark:text-red-400">
+        <p className="text-xs font-medium text-danger-text dark:text-red-400">
           {error}
         </p>
       ) : null}
@@ -355,7 +355,7 @@ export function HistoriaShareOptions({
 
       {variant === "modal" ? (
         <div className="space-y-2">
-          <p className="text-[11px] font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
+          <p className="text-[11px] font-semibold uppercase tracking-wide text-fg-muted dark:text-zinc-400">
             Imagen para guardar o Stories
           </p>
           <div className="flex flex-wrap gap-2">
@@ -408,7 +408,7 @@ export function HistoriaShareOptions({
 
       <div>
         <p
-          className={`mb-2 text-[11px] font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400 ${variant === "bar" ? "sr-only" : ""}`}
+          className={`mb-2 text-[11px] font-semibold uppercase tracking-wide text-fg-muted dark:text-zinc-400 ${variant === "bar" ? "sr-only" : ""}`}
         >
           Enlace y redes
         </p>

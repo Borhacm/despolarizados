@@ -30,8 +30,8 @@ export function StoryCardShareButton({
         }}
         className={
           alignEnd
-            ? "ml-auto inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center gap-1.5 rounded-lg px-1.5 text-zinc-500 transition hover:bg-zinc-100 hover:text-emerald-700 sm:min-h-0 sm:min-w-0 sm:justify-start sm:px-0 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-emerald-300"
-            : "inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center gap-1.5 rounded-lg px-1.5 text-zinc-500 transition hover:bg-zinc-100 hover:text-emerald-700 sm:min-h-0 sm:min-w-0 sm:justify-start sm:px-0 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-emerald-300"
+            ? "ml-auto inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center gap-1.5 rounded-lg px-1.5 text-fg-muted transition hover:bg-zinc-100 hover:text-emerald-700 sm:min-h-0 sm:min-w-0 sm:justify-start sm:px-0 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-emerald-300"
+            : "inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center gap-1.5 rounded-lg px-1.5 text-fg-muted transition hover:bg-zinc-100 hover:text-emerald-700 sm:min-h-0 sm:min-w-0 sm:justify-start sm:px-0 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-emerald-300"
         }
         aria-expanded={open}
         aria-haspopup="dialog"

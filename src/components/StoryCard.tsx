@@ -128,7 +128,7 @@ export function StoryCard({
     : "flex w-full shrink-0 flex-col gap-2 sm:w-56 md:w-64";
 
   const compareCta = (
-    <span className="inline-flex items-center text-sm font-semibold text-emerald-700 dark:text-emerald-300">
+    <span className="inline-flex items-center text-sm font-semibold text-accent-text">
       Comparar titulares
       <span className="ml-1 transition group-hover:translate-x-0.5">→</span>
     </span>
@@ -143,7 +143,7 @@ export function StoryCard({
   };
 
   const dateRow = (
-    <div className="flex min-h-[1.25rem] w-full min-w-0 items-center justify-between gap-2 text-xs text-zinc-500 dark:text-zinc-400">
+    <div className="flex min-h-[1.25rem] w-full min-w-0 items-center justify-between gap-2 text-xs text-fg-muted dark:text-zinc-400">
       <div className="min-w-0 shrink">
         <Link
           {...evProps}
@@ -175,7 +175,7 @@ export function StoryCard({
         </p>
       ) : null}
       {isFeatured ? (
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-700 dark:text-emerald-400">
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent-text">
           Historia destacada
         </p>
       ) : null}

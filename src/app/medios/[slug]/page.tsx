@@ -74,20 +74,20 @@ export default async function MedioDetailPage(props: PageProps) {
   const hue = esCentro
     ? "from-zinc-300/95 to-zinc-500/85 dark:from-zinc-600/90 dark:to-zinc-800/90"
     : pos < 40
-      ? "from-rose-400/90 to-rose-600/80"
+      ? "from-spectrum-left/90 to-spectrum-left"
       : pos > 60
-        ? "from-sky-400/90 to-sky-600/80"
+        ? "from-spectrum-right/90 to-spectrum-right"
         : "from-emerald-400/90 to-teal-600/80";
 
   const linkAccent =
     "font-semibold decoration-zinc-300/70 underline-offset-2 hover:underline dark:text-zinc-400";
   const linkEmerald =
-    "font-semibold text-emerald-700 decoration-emerald-300/70 underline-offset-2 hover:underline dark:text-emerald-400";
+    "font-semibold text-accent-text decoration-emerald-300/70 underline-offset-2 hover:underline";
 
   const initials = getMedioInitials(medio.nombre);
 
   return (
-    <main className="mx-auto max-w-6xl flex-1 overflow-x-clip px-4 py-10 sm:px-6">
+    <main id="main" tabIndex={-1} className="mx-auto max-w-6xl flex-1 overflow-x-clip px-4 py-10 sm:px-6">
       <Link
         href="/medios"
         className={`inline-flex min-h-[44px] items-center text-sm sm:min-h-0 ${esCentro ? `text-zinc-600 ${linkAccent} dark:text-zinc-400` : linkEmerald}`}
@@ -152,7 +152,7 @@ export default async function MedioDetailPage(props: PageProps) {
                 className={
                   esCentro
                     ? "block text-base font-medium text-zinc-900 hover:text-zinc-700 active:text-zinc-800 dark:text-zinc-100 dark:hover:text-zinc-200"
-                    : "block text-base font-medium text-zinc-900 hover:text-emerald-800 active:text-emerald-900 dark:text-zinc-100 dark:hover:text-emerald-200"
+                    : "block text-base font-medium text-zinc-900 hover:text-fg active:text-emerald-900 dark:text-zinc-100"
                 }
               >
                 {a.titulo}
@@ -164,7 +164,7 @@ export default async function MedioDetailPage(props: PageProps) {
                     className={
                       esCentro
                         ? "text-zinc-600 underline-offset-2 hover:underline dark:text-zinc-400"
-                        : "text-emerald-700 hover:underline dark:text-emerald-400"
+                        : "text-accent-text hover:underline"
                     }
                   >
                     Ver historia agrupada
@@ -175,7 +175,7 @@ export default async function MedioDetailPage(props: PageProps) {
           ))}
         </ul>
         {(reciente ?? []).length === 0 ? (
-          <p className="text-sm text-zinc-500">
+          <p className="text-sm text-fg-muted">
             Aún no hay artículos. Ejecuta la ingesta (`/api/cron/ingest`).
           </p>
         ) : null}

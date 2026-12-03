@@ -170,16 +170,16 @@ export default async function HistoriaPage(props: PageProps) {
   const shareUrl = `${getAppBaseUrl()}/historia/${id}`;
 
   return (
-    <main className="mx-auto max-w-6xl flex-1 overflow-x-clip px-4 py-10 sm:px-6">
+    <main id="main" tabIndex={-1} className="mx-auto max-w-6xl flex-1 overflow-x-clip px-4 py-10 sm:px-6">
       <div className="mb-10 space-y-5">
         <div className="mx-auto max-w-3xl space-y-5">
           <Link
             href="/"
-            className="inline-flex min-h-[44px] items-center text-sm font-semibold text-emerald-700 decoration-emerald-300/70 underline-offset-2 hover:underline sm:min-h-0 dark:text-emerald-400"
+            className="inline-flex min-h-[44px] items-center text-sm font-semibold text-accent-text decoration-emerald-300/70 underline-offset-2 hover:underline sm:min-h-0"
           >
             ← Inicio
           </Link>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-fg-muted dark:text-zinc-400">
             Comparativa · {historia.medio_count} medios · {historia.article_count}{" "}
             artículos
           </p>
@@ -213,7 +213,7 @@ export default async function HistoriaPage(props: PageProps) {
           <div className="space-y-6 border-t border-zinc-200/80 pt-6 dark:border-zinc-800/80">
             {coverageMix ? (
               <div>
-                <p className="mb-2 text-[11px] font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
+                <p className="mb-2 text-[11px] font-semibold uppercase tracking-wide text-fg-muted dark:text-zinc-400">
                   Cobertura por orientación (medios únicos)
                 </p>
                 <CoverageMixBar mix={coverageMix} />
@@ -228,13 +228,13 @@ export default async function HistoriaPage(props: PageProps) {
       </div>
 
       <section className="mb-12">
-        <h2 className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400">
+        <h2 className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-fg-muted dark:text-zinc-400">
           Medios ordenados en el espectro (izq. → der.)
         </h2>
-        <p className="mb-3 text-xs text-zinc-500 sm:hidden dark:text-zinc-400">
+        <p className="mb-3 text-xs text-fg-muted sm:hidden dark:text-zinc-400">
           Una tarjeta por medio; el orden sigue el espectro editorial.
         </p>
-        <p className="mb-2 hidden text-xs text-zinc-500 sm:block lg:hidden dark:text-zinc-400">
+        <p className="mb-2 hidden text-xs text-fg-muted sm:block lg:hidden dark:text-zinc-400">
           Si no ves todas las columnas, desplaza la tabla horizontalmente.
         </p>
 
@@ -251,7 +251,7 @@ export default async function HistoriaPage(props: PageProps) {
                     {m?.slug ? (
                       <Link
                         href={`/medios/${m.slug}`}
-                        className="font-semibold text-zinc-900 hover:text-emerald-800 hover:underline dark:text-zinc-100 dark:hover:text-emerald-300"
+                        className="font-semibold text-zinc-900 hover:text-fg hover:underline dark:text-zinc-100"
                       >
                         {m?.nombre ?? "—"}
                       </Link>
@@ -263,7 +263,7 @@ export default async function HistoriaPage(props: PageProps) {
                   </div>
                   <div className="flex shrink-0 flex-wrap items-center justify-end gap-2">
                     {m?.sesgo ? <SesgoPill sesgo={m.sesgo} /> : null}
-                    <span className="text-xs text-zinc-500 dark:text-zinc-400">
+                    <span className="text-xs text-fg-muted dark:text-zinc-400">
                       {m?.sesgo ?? "—"}
                     </span>
                   </div>
@@ -280,7 +280,7 @@ export default async function HistoriaPage(props: PageProps) {
                 >
                   {a.titulo}
                 </a>
-                <p className="mt-2 text-xs tabular-nums text-zinc-500 dark:text-zinc-400">
+                <p className="mt-2 text-xs tabular-nums text-fg-muted dark:text-zinc-400">
                   {formatDateTimeEs(a.fecha_pub)}
                 </p>
               </li>
@@ -299,7 +299,7 @@ export default async function HistoriaPage(props: PageProps) {
           />
           <div className="overflow-x-auto overscroll-x-contain [-webkit-overflow-scrolling:touch]">
             <table className="w-full min-w-[720px] text-left text-sm">
-              <thead className="border-b border-zinc-200 bg-zinc-50/90 text-xs font-semibold uppercase tracking-wide text-zinc-500 dark:border-zinc-800 dark:bg-zinc-900/60 dark:text-zinc-400">
+              <thead className="border-b border-zinc-200 bg-zinc-50/90 text-xs font-semibold uppercase tracking-wide text-fg-muted dark:border-zinc-800 dark:bg-zinc-900/60 dark:text-zinc-400">
                 <tr>
                   <th className="px-4 py-3">Medio</th>
                   <th className="px-4 py-3">Espectro</th>
@@ -316,7 +316,7 @@ export default async function HistoriaPage(props: PageProps) {
                         {m?.slug ? (
                           <Link
                             href={`/medios/${m.slug}`}
-                            className="font-semibold text-zinc-900 hover:text-emerald-800 hover:underline dark:text-zinc-100 dark:hover:text-emerald-300"
+                            className="font-semibold text-zinc-900 hover:text-fg hover:underline dark:text-zinc-100"
                           >
                             {m.nombre}
                           </Link>
@@ -329,7 +329,7 @@ export default async function HistoriaPage(props: PageProps) {
                       <td className="px-4 py-3">
                         <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-2">
                           {m?.sesgo ? <SesgoPill sesgo={m.sesgo} /> : null}
-                          <span className="text-xs text-zinc-500 dark:text-zinc-400">
+                          <span className="text-xs text-fg-muted dark:text-zinc-400">
                             {m?.sesgo ?? "—"}
                           </span>
                         </div>
@@ -348,7 +348,7 @@ export default async function HistoriaPage(props: PageProps) {
                           {a.titulo}
                         </a>
                       </td>
-                      <td className="px-4 py-3 whitespace-nowrap text-zinc-500">
+                      <td className="px-4 py-3 whitespace-nowrap text-fg-muted">
                         {formatDateTimeEs(a.fecha_pub)}
                       </td>
                     </tr>
@@ -362,7 +362,7 @@ export default async function HistoriaPage(props: PageProps) {
 
       <section className="mb-12 grid gap-10 lg:grid-cols-2">
         <div>
-          <h2 className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400">
+          <h2 className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-fg-muted dark:text-zinc-400">
             Cronología
           </h2>
           <ol className="relative space-y-6 border-l border-emerald-200/80 pl-6 dark:border-emerald-900/45">
@@ -383,7 +383,7 @@ export default async function HistoriaPage(props: PageProps) {
           </ol>
         </div>
         <div>
-          <h2 className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400">
+          <h2 className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-fg-muted dark:text-zinc-400">
             Ausencia de cobertura
           </h2>
           <p className="mb-4 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
@@ -394,7 +394,7 @@ export default async function HistoriaPage(props: PageProps) {
             , no una explicación de motivos editoriales.
           </p>
           {ausencias.length === 0 ? (
-            <p className="text-sm text-zinc-500">
+            <p className="text-sm text-fg-muted">
               Ningún medio activo queda fuera, o el catálogo es muy pequeño.
             </p>
           ) : (
@@ -406,7 +406,7 @@ export default async function HistoriaPage(props: PageProps) {
                 >
                   <Link
                     href={`/medios/${m.slug}`}
-                    className="font-semibold text-zinc-900 hover:text-emerald-800 hover:underline dark:text-zinc-100 dark:hover:text-emerald-300"
+                    className="font-semibold text-zinc-900 hover:text-fg hover:underline dark:text-zinc-100"
                   >
                     {m.nombre}
                   </Link>
