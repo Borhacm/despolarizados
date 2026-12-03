@@ -93,7 +93,7 @@ function IdeologyBar({ mix }: { mix: CoverageMix }) {
           borderRadius: 6,
           overflow: "hidden",
           width: "100%",
-          background: "#27272a",
+          background: dsDark.color["surface-hover"],
         }}
       >
         {mix.izqPct > 0 ? (
@@ -173,7 +173,7 @@ export function HistoriaShareOgLayout({
         height: "100%",
         display: "flex",
         flexDirection: "row",
-        background: "#0a0a0a",
+        background: dsDark.color.bg,
         fontFamily:
           'ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif',
       }}
@@ -185,7 +185,7 @@ export function HistoriaShareOgLayout({
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "linear-gradient(145deg, #111827 0%, #020617 100%)",
+          background: dsDark.color["bg-subtle"],
         }}
       >
         {coverDataUrl ? (
@@ -209,7 +209,7 @@ export function HistoriaShareOgLayout({
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              background: "linear-gradient(135deg, #064e3b 0%, #022c22 100%)",
+              background: dsDark.color["accent-soft"],
               boxShadow: "0 25px 50px rgba(0,0,0,0.45)",
               color: ACCENT,
               fontSize: 120,
@@ -348,7 +348,7 @@ export function HistoriaShareStoryLayout({
         height: "100%",
         display: "flex",
         flexDirection: "column",
-        background: "#0a0a0a",
+        background: dsDark.color.bg,
         fontFamily:
           'ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif',
       }}
@@ -360,7 +360,7 @@ export function HistoriaShareStoryLayout({
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "linear-gradient(180deg, #111827 0%, #020617 100%)",
+          background: dsDark.color["bg-subtle"],
         }}
       >
         {coverDataUrl ? (
@@ -384,7 +384,7 @@ export function HistoriaShareStoryLayout({
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              background: "linear-gradient(135deg, #064e3b 0%, #022c22 100%)",
+              background: dsDark.color["accent-soft"],
               boxShadow: "0 25px 50px rgba(0,0,0,0.45)",
               color: ACCENT,
               fontSize: 220,
@@ -467,7 +467,7 @@ export function HistoriaShareStoryLayout({
             display: "flex",
             justifyContent: "space-between",
             alignItems: "flex-end",
-            borderTop: "1px solid #27272a",
+            borderTop: `1px solid ${dsDark.color.border}`,
             paddingTop: 20,
           }}
         >
@@ -530,7 +530,7 @@ export function InstagramBlindspotLayout({
         height: "100%",
         display: "flex",
         flexDirection: "column",
-        background: "#0a0a0a",
+        background: dsDark.color.bg,
         fontFamily:
           'ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif',
       }}
@@ -572,7 +572,7 @@ export function InstagramBlindspotLayout({
             fontSize: 22,
             fontWeight: 650,
             lineHeight: 1.35,
-            color: "#fde68a",
+            color: dsDark.color["warning-text"],
           }}
         >
           {claim}
@@ -586,7 +586,7 @@ export function InstagramBlindspotLayout({
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "linear-gradient(180deg, #111827 0%, #020617 100%)",
+          background: dsDark.color["bg-subtle"],
         }}
       >
         {coverDataUrl ? (
@@ -612,7 +612,7 @@ export function InstagramBlindspotLayout({
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              background: "linear-gradient(135deg, #064e3b 0%, #022c22 100%)",
+              background: dsDark.color["accent-soft"],
               boxShadow: "0 20px 50px rgba(0,0,0,0.45)",
               color: ACCENT,
               fontSize: 160,
@@ -655,7 +655,7 @@ export function InstagramBlindspotLayout({
                 borderRadius: 6,
                 overflow: "hidden",
                 width: "100%",
-                background: "#27272a",
+                background: dsDark.color["surface-hover"],
               }}
             >
               {mix.izqPct > 0 ? (
@@ -730,7 +730,7 @@ export function InstagramBlindspotLayout({
             display: "flex",
             flexDirection: "column",
             gap: 6,
-            borderTop: "1px solid #27272a",
+            borderTop: `1px solid ${dsDark.color.border}`,
             paddingTop: 14,
           }}
         >

@@ -12,6 +12,7 @@ import { SkipLink } from "@bocalma/ds";
 import Script from "next/script";
 import { Suspense } from "react";
 import "./globals.css";
+import { dsDark, dsLight } from "@/lib/ds-tokens";
 
 // Tipografía elegida en el specimen de @bocalma/ds (docs/typography.md): titulares serif, lectura sans.
 const display = Source_Serif_4({ variable: "--font-display", subsets: ["latin", "latin-ext"], display: "swap" });
@@ -41,8 +42,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#09090b" },
-    { color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: dsDark.color.surface },
+    { color: dsLight.color.surface },
   ],
 };
 
