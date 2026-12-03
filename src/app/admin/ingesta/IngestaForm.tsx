@@ -20,7 +20,7 @@ export function IngestaForm() {
       <div>
         <label
           htmlFor="adminSecret"
-          className="block text-sm font-medium text-zinc-800 dark:text-zinc-200"
+          className="block text-sm font-medium text-fg"
         >
           Clave (ADMIN_SECRET o CRON_SECRET)
         </label>
@@ -30,18 +30,18 @@ export function IngestaForm() {
           type="password"
           required
           autoComplete="off"
-          className="mt-2 w-full rounded-xl border border-zinc-200 bg-white px-3 py-2 text-base dark:border-zinc-700 dark:bg-zinc-950 sm:text-sm"
+          className="mt-2 w-full rounded-xl border border-border bg-surface px-3 py-2 text-base sm:text-sm"
         />
       </div>
 
       {state && !state.ok ? (
-        <p className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800 dark:border-red-900 dark:bg-red-950/40 dark:text-red-200">
+        <p className="rounded-xl border border-danger bg-danger-soft px-3 py-2 text-sm text-danger-text">
           {state.error}
         </p>
       ) : null}
 
       {state && state.ok ? (
-        <div className="rounded-xl border border-teal-200 bg-teal-50 px-3 py-3 text-sm text-teal-950 dark:border-teal-900 dark:bg-teal-950/40 dark:text-teal-100">
+        <div className="rounded-xl border border-border bg-accent-soft px-3 py-3 text-sm text-accent-text">
           <p className="font-medium">Ingesta terminada</p>
           <ul className="mt-2 list-inside list-disc space-y-1 font-mono text-xs">
             <li>
@@ -55,20 +55,20 @@ export function IngestaForm() {
             <li>Artículos insertados: {state.result.articlesInserted}</li>
             <li>Duplicados omitidos: {state.result.skippedDuplicate}</li>
             {state.result.errors.length ? (
-              <li className="text-red-800 dark:text-red-200">
+              <li className="text-danger-text">
                 Errores: {state.result.errors.length}
               </li>
             ) : null}
           </ul>
           {state.result.errors.length ? (
-            <pre className="mt-4 max-h-48 overflow-auto rounded-lg bg-white/80 p-2 text-xs dark:bg-zinc-900">
+            <pre className="mt-4 max-h-48 overflow-auto rounded-lg bg-surface/80 p-2 text-xs">
               {state.result.errors.join("\n")}
             </pre>
           ) : null}
           <p className="mt-4">
             <Link
               href="/"
-              className="font-medium text-teal-800 underline dark:text-teal-200"
+              className="font-medium text-accent-text underline"
             >
               Ver historias
             </Link>
@@ -79,7 +79,7 @@ export function IngestaForm() {
       <button
         type="submit"
         disabled={isPending}
-        className="min-h-[48px] w-full rounded-xl bg-zinc-900 px-4 py-3 text-sm font-semibold text-white hover:bg-zinc-800 disabled:opacity-60 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-white"
+        className="min-h-[48px] w-full rounded-xl bg-inverse-bg px-4 py-3 text-sm font-semibold text-inverse-fg hover:bg-inverse-bg disabled:opacity-60"
       >
         {isPending ? "Ingestando…" : "Ejecutar ingesta ahora"}
       </button>

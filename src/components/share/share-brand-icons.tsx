@@ -7,7 +7,7 @@ export function IconX({ className = "h-5 w-5" }: { className?: string }) {
     <svg className={className} viewBox="0 0 24 24" aria-hidden>
       <path
         fill="currentColor"
-        className="text-zinc-900 dark:text-zinc-100"
+        className="text-fg"
         d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"
       />
     </svg>
@@ -79,7 +79,7 @@ export function IconInstagram({ className = "h-5 w-5" }: { className?: string })
 export function IconLink({ className = "h-5 w-5" }: { className?: string }) {
   return (
     <svg
-      className={`${className} text-zinc-600 dark:text-zinc-300`}
+      className={`${className} text-fg-muted`}
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -121,7 +121,7 @@ export function IconImage({
 }) {
   return (
     <svg
-      className={`${className} text-zinc-600 dark:text-zinc-300`}
+      className={`${className} text-fg-muted`}
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"

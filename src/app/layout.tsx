@@ -2,7 +2,6 @@ import { Nav } from "@/components/Nav";
 import { NewsletterFlash } from "@/components/NewsletterFlash";
 import { ScrollSubscribeModal } from "@/components/ScrollSubscribeModal";
 import { AnalyticsConsent } from "@/components/AnalyticsConsent";
-import { AnalyticsEvents } from "@/components/AnalyticsEvents";
 import { DsMetrics } from "@/components/DsMetrics";
 import { SiteFooter } from "@/components/SiteFooter";
 import { THEME_STORAGE_KEY } from "@/lib/theme-storage";
@@ -61,13 +60,12 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${display.variable} ${body.variable} ${mono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[var(--background)] text-zinc-950 dark:bg-zinc-950 dark:text-zinc-50">
+      <body className="min-h-full flex flex-col bg-[var(--background)] text-fg">
         <Script id="theme-init" strategy="beforeInteractive">
           {themeInitScript}
         </Script>
         <SkipLink href="#main">Saltar al contenido</SkipLink>
         <AnalyticsConsent />
-        <AnalyticsEvents />
         <DsMetrics />
         <Nav />
         <Suspense fallback={null}>

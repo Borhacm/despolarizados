@@ -19,7 +19,7 @@ export default async function AnguloMuertoPage() {
   const supabase = createPublicClient();
   if (!supabase) {
     return (
-      <main id="main" tabIndex={-1} className="mx-auto max-w-3xl flex-1 overflow-x-clip px-4 py-16 text-center text-zinc-600">
+      <main id="main" tabIndex={-1} className="mx-auto max-w-3xl flex-1 overflow-x-clip px-4 py-16 text-center text-fg-muted">
         Configura Supabase en <code>.env.local</code>.
       </main>
     );
@@ -46,13 +46,13 @@ export default async function AnguloMuertoPage() {
       <div className="mb-10 w-full">
         <div className="flex flex-col items-stretch gap-6 sm:flex-row sm:items-start sm:justify-between sm:gap-8">
           <div className="min-w-0 max-w-3xl flex-1">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-amber-700 dark:text-amber-400">
+            <p className="text-xs font-semibold text-warning-text">
               Cobertura desequilibrada
             </p>
-            <h1 className="mt-2 text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-4xl">
+            <h1 className="mt-2 text-2xl font-bold tracking-tight text-fg sm:text-4xl">
               Ángulo muerto
             </h1>
-            <p className="mt-3 text-base leading-relaxed text-zinc-600 sm:text-lg dark:text-zinc-400">
+            <p className="mt-3 text-base leading-relaxed text-fg-muted sm:text-lg">
               Historias de los últimos 7 días que un lado del espectro ha cubierto
               y el otro apenas: cuatro medios o más, y el lado ausente con un 10 %
               o menos de la cobertura. Es orientativo, no una verificación
@@ -61,7 +61,7 @@ export default async function AnguloMuertoPage() {
             <p className="mt-4 text-sm text-fg-muted">
               <Link
                 href="/"
-                className="font-medium text-accent-text underline decoration-emerald-300/70 underline-offset-2 hover:text-fg"
+                className="font-medium text-accent-text underline decoration-accent/40 underline-offset-2 hover:text-fg"
               >
                 ← Volver al inicio
               </Link>
@@ -87,7 +87,7 @@ export default async function AnguloMuertoPage() {
         </div>
 
         {rows.length === 0 ? (
-          <p className="relative z-10 rounded-2xl border border-zinc-200 bg-zinc-50/80 px-6 py-12 text-center text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900/40 dark:text-zinc-400">
+          <p className="relative z-10 rounded-2xl border border-border bg-bg-subtle/80 px-6 py-12 text-center text-fg-muted">
             Esta semana no hay historias que un lado cubra y el otro ignore.
           </p>
         ) : (

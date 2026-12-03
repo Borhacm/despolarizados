@@ -24,37 +24,37 @@ export function PaginationBar({
 
   return (
     <nav
-      className="relative z-10 mt-10 flex flex-wrap items-center justify-center gap-3 rounded-2xl border border-zinc-200/90 bg-[var(--surface)] px-4 py-4 shadow-sm dark:border-zinc-700/80 dark:bg-zinc-900/40"
+      className="relative z-10 mt-10 flex flex-wrap items-center justify-center gap-3 rounded-2xl border border-border/90 bg-[var(--surface)] px-4 py-4 shadow-sm"
       aria-label="Paginación"
     >
       {page > 1 ? (
         <Link
           href={href(page - 1)}
-          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-zinc-200 px-4 py-2 text-sm font-medium text-zinc-800 transition hover:border-emerald-300 hover:bg-emerald-50/80 dark:border-zinc-700 dark:text-zinc-200 dark:hover:border-emerald-800 dark:hover:bg-emerald-950/30"
+          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-border px-4 py-2 text-sm font-medium text-fg transition hover:border-border hover:bg-accent-soft/80"
         >
           ← Anterior
         </Link>
       ) : (
         <span
-          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-zinc-200/60 px-4 py-2 text-sm text-zinc-400 dark:border-zinc-700/80 dark:text-zinc-500"
+          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-border/60 px-4 py-2 text-sm text-fg-subtle"
           aria-disabled
         >
           ← Anterior
         </span>
       )}
-      <span className="min-w-[7rem] text-center text-sm font-medium tabular-nums text-zinc-700 dark:text-zinc-300">
+      <span className="min-w-[7rem] text-center text-sm font-medium tabular-nums text-fg-secondary">
         Página {page}
       </span>
       {hasMore ? (
         <Link
           href={href(page + 1)}
-          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-zinc-200 px-4 py-2 text-sm font-medium text-zinc-800 transition hover:border-emerald-300 hover:bg-emerald-50/80 dark:border-zinc-700 dark:text-zinc-200 dark:hover:border-emerald-800 dark:hover:bg-emerald-950/30"
+          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-border px-4 py-2 text-sm font-medium text-fg transition hover:border-border hover:bg-accent-soft/80"
         >
           Siguiente →
         </Link>
       ) : (
         <span
-          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-zinc-200/60 px-4 py-2 text-sm text-zinc-400 dark:border-zinc-700/80 dark:text-zinc-500"
+          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-border/60 px-4 py-2 text-sm text-fg-subtle"
           aria-disabled
         >
           Siguiente →

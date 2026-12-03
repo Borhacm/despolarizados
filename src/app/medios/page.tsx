@@ -15,7 +15,7 @@ export default async function MediosPage() {
   const supabase = createPublicClient();
   if (!supabase) {
     return (
-      <div className="mx-auto max-w-3xl px-4 py-16 text-center text-zinc-600">
+      <div className="mx-auto max-w-3xl px-4 py-16 text-center text-fg-muted">
         Configura las variables de Supabase en <code>.env.local</code>.
       </div>
     );
@@ -31,7 +31,7 @@ export default async function MediosPage() {
   if (error) {
     return (
       <main id="main" tabIndex={-1} className="mx-auto max-w-3xl flex-1 overflow-x-clip px-4 py-16">
-        <div className="rounded-2xl border border-red-200 bg-red-50 p-6 text-red-900 dark:border-red-900 dark:bg-red-950/40 dark:text-red-200">
+        <div className="rounded-2xl border border-danger bg-danger-soft p-6 text-danger-text">
           <p className="font-semibold">Error al cargar medios</p>
           <p className="mt-2 font-mono text-sm opacity-90">{error.message}</p>
           <p className="mt-4 text-sm opacity-80">
@@ -49,17 +49,17 @@ export default async function MediosPage() {
     <main id="main" tabIndex={-1} className="mx-auto max-w-6xl flex-1 overflow-x-clip px-4 py-10 sm:px-6">
       <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div className="min-w-0">
-          <p className="text-sm font-semibold uppercase tracking-[0.15em] text-accent-text">
+          <p className="text-sm font-semibold text-accent-text">
             Catálogo
           </p>
-          <h1 className="text-2xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-3xl">
+          <h1 className="text-2xl font-semibold tracking-tight text-fg sm:text-3xl">
             Medios
           </h1>
-          <p className="mt-2 max-w-2xl text-zinc-600 dark:text-zinc-400">
+          <p className="mt-2 max-w-2xl text-fg-muted">
             Cada tarjeta resume la orientación editorial (orientativa, ver{" "}
             <Link
               href="/metodologia"
-              className="font-medium text-accent-text underline decoration-emerald-300/70 underline-offset-2 hover:text-fg"
+              className="font-medium text-accent-text underline decoration-accent/40 underline-offset-2 hover:text-fg"
             >
               metodología
             </Link>
@@ -67,7 +67,7 @@ export default async function MediosPage() {
             seguirlo en{" "}
             <Link
               href="/feed"
-              className="font-semibold text-accent-text underline decoration-emerald-300/70 underline-offset-2 hover:text-fg"
+              className="font-semibold text-accent-text underline decoration-accent/40 underline-offset-2 hover:text-fg"
             >
               Para ti
             </Link>
@@ -75,11 +75,11 @@ export default async function MediosPage() {
           </p>
         </div>
         {list.length > 0 ? (
-          <div className="rounded-2xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-center dark:border-zinc-800 dark:bg-zinc-900/50">
-            <p className="text-2xl font-bold tabular-nums text-zinc-900 dark:text-zinc-50">
+          <div className="rounded-2xl border border-border bg-bg-subtle px-4 py-3 text-center">
+            <p className="text-2xl font-bold tabular-nums text-fg">
               {list.length}
             </p>
-            <p className="text-xs font-medium uppercase tracking-wide text-fg-muted">
+            <p className="text-xs font-medium text-fg-muted">
               en catálogo
             </p>
           </div>

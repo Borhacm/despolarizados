@@ -17,11 +17,11 @@ export function SeedMediosForm() {
   );
 
   return (
-    <div className="rounded-2xl border border-zinc-200 bg-zinc-50/80 p-6 dark:border-zinc-800 dark:bg-zinc-900/40">
-      <h2 className="text-lg font-semibold text-zinc-900 dark:text-zinc-50">
+    <div className="rounded-2xl border border-border bg-bg-subtle/80 p-6">
+      <h2 className="text-lg font-semibold text-fg">
         Cargar catálogo semilla en Supabase
       </h2>
-      <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+      <p className="mt-2 text-sm leading-relaxed text-fg-muted">
         Inserta o actualiza <strong>{MEDIOS_SEED.length} medios</strong> (misma lista
         que el repo).
         Úsalo si añadimos medios nuevos y no has vuelto a ejecutar el SQL en el
@@ -32,7 +32,7 @@ export function SeedMediosForm() {
         <div>
           <label
             htmlFor="seedAdminSecret"
-            className="block text-sm font-medium text-zinc-800 dark:text-zinc-200"
+            className="block text-sm font-medium text-fg"
           >
             Clave (ADMIN_SECRET o CRON_SECRET)
           </label>
@@ -42,22 +42,22 @@ export function SeedMediosForm() {
             type="password"
             required
             autoComplete="off"
-            className="mt-2 w-full max-w-md rounded-xl border border-zinc-200 bg-white px-3 py-2 text-base dark:border-zinc-700 dark:bg-zinc-950 sm:text-sm"
+            className="mt-2 w-full max-w-md rounded-xl border border-border bg-surface px-3 py-2 text-base sm:text-sm"
           />
         </div>
 
         {state && !state.ok ? (
-          <p className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800 dark:border-red-900 dark:bg-red-950/40 dark:text-red-200">
+          <p className="rounded-xl border border-danger bg-danger-soft px-3 py-2 text-sm text-danger-text">
             {state.error}
           </p>
         ) : null}
 
         {state && state.ok ? (
-          <p className="rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-950 dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-100">
+          <p className="rounded-xl border border-border bg-accent-soft px-3 py-2 text-sm text-accent-text">
             Listo: {state.count} medios sincronizados.{" "}
             <Link
               href="/medios"
-              className="font-semibold text-emerald-900 underline dark:text-emerald-50"
+              className="font-semibold text-accent-text underline"
             >
               Ver catálogo
             </Link>

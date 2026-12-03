@@ -1,9 +1,9 @@
 const linkClass =
-  "underline-offset-2 hover:text-zinc-900 hover:underline dark:hover:text-zinc-100";
+  "underline-offset-2 hover:text-fg hover:underline";
 
 export function SiteFooter() {
   return (
-    <footer className="mt-auto border-t border-zinc-200 px-4 py-6 text-sm text-fg-muted dark:border-zinc-800 dark:text-zinc-400">
+    <footer className="mt-auto border-t border-border px-4 py-6 text-sm text-fg-muted">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3">
         <p>
           Despolarizados es un proyecto de{" "}

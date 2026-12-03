@@ -14,7 +14,7 @@ const svgProps = {
 export function SectionHeaderIconBox({ children }: { children: ReactNode }) {
   return (
     <div
-      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-600/10 text-accent-text dark:bg-emerald-500/15"
+      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent-text"
       aria-hidden
     >
       {children}

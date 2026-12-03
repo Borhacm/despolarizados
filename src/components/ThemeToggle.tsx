@@ -45,10 +45,10 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={toggle}
-      className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg p-2 text-zinc-600 transition hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+      className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg p-2 text-fg-muted transition hover:bg-surface-hover hover:text-fg"
       title={isDark ? "Cambiar a tema claro" : "Cambiar a tema oscuro"}
       aria-label={isDark ? "Activar tema claro" : "Activar tema oscuro"}
-      data-theme={theme}
+      data-current-theme={theme}
     >
       {!mounted ? (
         <span className="block h-5 w-5" aria-hidden />

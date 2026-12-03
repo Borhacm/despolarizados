@@ -41,7 +41,7 @@ export function FeedEmailSignup() {
           return;
         }
         setStatus("done");
-        track("newsletter_signup", { frecuencia: frequency, ubicacion: "para_ti" });
+        track("newsletter_signup", { frequency, location: "para_ti" });
         setMessage(
           data.message ??
             "Revisa tu correo y abre el enlace para confirmar.",
@@ -57,18 +57,18 @@ export function FeedEmailSignup() {
 
   return (
     <div className="space-y-10">
-      <div className="rounded-2xl border border-emerald-200/60 bg-gradient-to-br from-emerald-50/90 via-white to-white p-6 shadow-[0_2px_12px_-4px_rgba(15,23,42,0.08)] dark:border-emerald-900/40 dark:from-emerald-950/30 dark:via-zinc-950 dark:to-zinc-950 sm:p-8">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-800 dark:text-emerald-300/90">
+      <div className="rounded-2xl border border-border/60 bg-accent-soft/90 p-6 shadow-[0_2px_12px_-4px_rgba(15,23,42,0.08)] sm:p-8">
+        <p className="text-xs font-semibold text-accent-text">
           Paso 1 · Cuenta y Para ti
         </p>
-        <h2 className="mt-2 text-xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-2xl">
+        <h2 className="mt-2 text-xl font-semibold tracking-tight text-fg sm:text-2xl">
           Entra con tu correo para guardar tu selección en Para ti
         </h2>
-        <p className="mt-3 text-pretty text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+        <p className="mt-3 text-pretty text-sm leading-relaxed text-fg-muted">
           Lo principal es{" "}
           <Link
             href="/login"
-            className="font-semibold text-accent-text underline decoration-emerald-300/70 underline-offset-2 hover:text-fg"
+            className="font-semibold text-accent-text underline decoration-accent/40 underline-offset-2 hover:text-fg"
           >
             iniciar sesión con un enlace mágico
           </Link>
@@ -79,7 +79,7 @@ export function FeedEmailSignup() {
 
         {status === "done" ? (
           <div
-            className="mt-6 rounded-xl border border-emerald-200 bg-emerald-50/90 px-4 py-3 text-sm text-emerald-950 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-100"
+            className="mt-6 rounded-xl border border-border bg-accent-soft/90 px-4 py-3 text-sm text-accent-text"
             role="status"
           >
             {message}
@@ -89,7 +89,7 @@ export function FeedEmailSignup() {
             <div>
               <label
                 htmlFor="feed-signup-email"
-                className="text-xs font-semibold uppercase tracking-[0.14em] text-fg-muted dark:text-zinc-400"
+                className="text-xs font-semibold text-fg-muted"
               >
                 Correo electrónico
               </label>
@@ -112,21 +112,21 @@ export function FeedEmailSignup() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="tu@correo.com"
-                className="mt-1.5 w-full rounded-xl border border-zinc-200 bg-white px-3 py-2.5 text-base text-zinc-900 shadow-sm outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/25 sm:text-sm dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-50"
+                className="mt-1.5 w-full rounded-xl border border-border bg-surface px-3 py-2.5 text-base text-fg shadow-sm outline-none transition focus:border-accent focus:ring-2 focus:ring-focus/25 sm:text-sm"
               />
             </div>
             <fieldset>
-              <legend className="text-xs font-semibold uppercase tracking-[0.14em] text-fg-muted dark:text-zinc-400">
+              <legend className="text-xs font-semibold text-fg-muted">
                 Boletín (opcional al confirmar)
               </legend>
-              <div className="mt-2 flex flex-wrap gap-4 text-sm text-zinc-700 dark:text-zinc-300">
+              <div className="mt-2 flex flex-wrap gap-4 text-sm text-fg-secondary">
                 <label className="inline-flex cursor-pointer items-center gap-2">
                   <input
                     type="radio"
                     name="frequency"
                     checked={frequency === "daily"}
                     onChange={() => setFrequency("daily")}
-                    className="border-zinc-300 text-accent-text focus:ring-emerald-500"
+                    className="border-border-strong text-accent-text focus:ring-focus"
                   />
                   Resumen diario
                 </label>
@@ -136,14 +136,14 @@ export function FeedEmailSignup() {
                     name="frequency"
                     checked={frequency === "weekly"}
                     onChange={() => setFrequency("weekly")}
-                    className="border-zinc-300 text-accent-text focus:ring-emerald-500"
+                    className="border-border-strong text-accent-text focus:ring-focus"
                   />
                   Resumen semanal
                 </label>
               </div>
             </fieldset>
             {message && status === "err" ? (
-              <p className="text-sm text-danger-text dark:text-red-400" role="alert">
+              <p className="text-sm text-danger-text" role="alert">
                 {message}
               </p>
             ) : null}
@@ -158,33 +158,33 @@ export function FeedEmailSignup() {
         )}
       </div>
 
-      <div className="rounded-2xl border border-zinc-200/90 bg-white/80 p-6 dark:border-zinc-800 dark:bg-zinc-950/50 sm:p-8">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-fg-muted dark:text-zinc-400">
+      <div className="rounded-2xl border border-border/90 bg-surface/80 p-6 sm:p-8">
+        <p className="text-xs font-semibold text-fg-muted">
           Paso 2 · Sin correo (solo este navegador)
         </p>
-        <h3 className="mt-2 text-lg font-semibold text-zinc-900 dark:text-zinc-50">
+        <h3 className="mt-2 text-lg font-semibold text-fg">
           Elige medios en el catálogo
         </h3>
-        <p className="mt-2 text-pretty text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+        <p className="mt-2 text-pretty text-sm leading-relaxed text-fg-muted">
           Puedes configurar Para ti ya mismo sin cuenta: entra en cada medio y
           pulsa{" "}
-          <strong className="text-zinc-800 dark:text-zinc-200">
+          <strong className="text-fg">
             Seguir en Para ti
           </strong>
           . La lista se guarda en una{" "}
-          <strong className="text-zinc-800 dark:text-zinc-200">cookie</strong> en
+          <strong className="text-fg">cookie</strong> en
           este dispositivo (no se sincroniza con otros).
         </p>
         <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <Link
             href="/medios"
-            className="inline-flex min-h-[48px] items-center justify-center rounded-xl bg-zinc-900 px-4 py-2.5 text-center text-sm font-semibold text-white transition hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-white"
+            className="inline-flex min-h-[48px] items-center justify-center rounded-xl bg-inverse-bg px-4 py-2.5 text-center text-sm font-semibold text-inverse-fg transition hover:bg-inverse-bg"
           >
             Ir al catálogo de medios
           </Link>
           <Link
             href="/"
-            className="inline-flex min-h-[48px] items-center justify-center rounded-xl border border-zinc-200 px-4 py-2.5 text-sm font-semibold text-zinc-700 transition hover:bg-zinc-50 dark:border-zinc-600 dark:text-zinc-200 dark:hover:bg-zinc-800"
+            className="inline-flex min-h-[48px] items-center justify-center rounded-xl border border-border px-4 py-2.5 text-sm font-semibold text-fg-secondary transition hover:bg-bg-subtle"
           >
             ← Todas las historias
           </Link>

@@ -17,6 +17,7 @@ import type { HistoriaRow } from "@/lib/types";
 import { getAppBaseUrl } from "@/lib/app-base-url";
 import { createPublicClient } from "@/lib/supabase/public";
 import { HistoriasEmptyState } from "@/components/HistoriasEmptyState";
+import { TrackSearch } from "@/components/TrackSearch";
 import { LogoMark } from "@/components/LogoMark";
 import { TrendingChips } from "@/components/TrendingChips";
 import { trendingTermsFromTitles } from "@/lib/trending-keywords";
@@ -97,23 +98,23 @@ export default async function Home({ searchParams }: PageProps) {
   if (!supabase) {
     return (
       <main id="main" tabIndex={-1} className="mx-auto max-w-3xl flex-1 overflow-x-clip px-4 py-16 text-center">
-        <h1 className="text-2xl font-semibold text-zinc-900 dark:text-zinc-50">
+        <h1 className="text-2xl font-semibold text-fg">
           Configura Supabase
         </h1>
-        <p className="mt-3 text-zinc-600 dark:text-zinc-400">
+        <p className="mt-3 text-fg-muted">
           Copia{" "}
-          <code className="rounded bg-zinc-100 px-1.5 py-0.5 dark:bg-zinc-800">
+          <code className="rounded bg-surface-hover px-1.5 py-0.5">
             .env.example
           </code>{" "}
           a{" "}
-          <code className="rounded bg-zinc-100 px-1.5 py-0.5 dark:bg-zinc-800">
+          <code className="rounded bg-surface-hover px-1.5 py-0.5">
             .env.local
           </code>{" "}
           y rellena URL y anon key.
         </p>
         <p className="mt-4 text-sm text-fg-muted">
           Ejecuta la migración SQL en Supabase y luego{" "}
-          <code className="rounded bg-zinc-100 px-1.5 py-0.5 dark:bg-zinc-800">
+          <code className="rounded bg-surface-hover px-1.5 py-0.5">
             seed_medios.sql
           </code>
           .
@@ -171,7 +172,7 @@ export default async function Home({ searchParams }: PageProps) {
           collapsible
           defaultOpen={filtersActive}
         />
-        <p className="mt-8 rounded-2xl border border-zinc-200 bg-white p-8 text-center text-zinc-600 dark:border-zinc-800 dark:bg-zinc-950/40 dark:text-zinc-400">
+        <p className="mt-8 rounded-2xl border border-border bg-surface p-8 text-center text-fg-muted">
           No hay historias con ese medio o el medio no existe.
         </p>
       </main>
@@ -209,7 +210,7 @@ export default async function Home({ searchParams }: PageProps) {
           collapsible
           defaultOpen={filtersActive}
         />
-        <p className="mt-8 rounded-2xl border border-zinc-200 bg-white p-8 text-center text-zinc-600 dark:border-zinc-800 dark:bg-zinc-950/40 dark:text-zinc-400">
+        <p className="mt-8 rounded-2xl border border-border bg-surface p-8 text-center text-fg-muted">
           No hay historias con cobertura de esa orientación (con los filtros
           actuales).
         </p>
@@ -273,9 +274,9 @@ export default async function Home({ searchParams }: PageProps) {
       <main id="main" tabIndex={-1} className="mx-auto max-w-3xl flex-1 overflow-x-clip px-4 py-16 text-center">
         <p className="font-medium text-danger-text">Error al cargar historias</p>
         <p className="mt-2 font-mono text-sm text-danger-text">{error.message}</p>
-        <p className="mt-4 text-sm text-zinc-600 dark:text-zinc-400">
+        <p className="mt-4 text-sm text-fg-muted">
           Comprueba la migración inicial y, si buscas por texto, la migración FTS:{" "}
-          <code className="rounded bg-zinc-100 px-1 dark:bg-zinc-800">
+          <code className="rounded bg-surface-hover px-1">
             20260415000000_historias_fts.sql
           </code>
           .
@@ -365,6 +366,7 @@ export default async function Home({ searchParams }: PageProps) {
             />
           </div>
 
+          {q.trim() && page === 1 ? <TrackSearch term={q} count={rows.length} /> : null}
           {rows.length === 0 ? (
             stats.historiasTotal === 0 ? (
               <HistoriasEmptyState variant="no-catalog" />
@@ -474,7 +476,7 @@ function HomeOrderTabs({
     `inline-flex min-h-[40px] items-center rounded-full px-4 py-2 text-sm font-semibold transition ${
       active
         ? "bg-accent text-accent-fg shadow-sm"
-        : "bg-white text-zinc-700 ring-1 ring-zinc-200 hover:bg-zinc-50 dark:bg-zinc-900 dark:text-zinc-200 dark:ring-zinc-700 dark:hover:bg-zinc-800"
+        : "bg-surface text-fg-secondary ring-1 ring-border hover:bg-bg-subtle"
     }`;
 
   return (
@@ -482,7 +484,7 @@ function HomeOrderTabs({
       <Link
         href={mkHref("ultimas")}
         data-ev="sort_change"
-        data-ev-orden="ultimas"
+        data-ev-sort-order="ultimas"
         className={tabClass(orden === "ultimas")}
       >
         Ultimas
@@ -490,7 +492,7 @@ function HomeOrderTabs({
       <Link
         href={mkHref("relevantes")}
         data-ev="sort_change"
-        data-ev-orden="relevantes"
+        data-ev-sort-order="relevantes"
         className={tabClass(orden === "relevantes")}
       >
         Mas relevantes
@@ -508,39 +510,39 @@ function HomeHeader({ stats }: { stats: CatalogStats }) {
   }).format(new Date());
 
   return (
-    <div className="mb-8 rounded-2xl border border-zinc-200/80 bg-[var(--surface)] p-6 shadow-[0_1px_3px_rgba(15,23,42,0.06)] dark:border-zinc-800 dark:bg-zinc-950/35 sm:p-8">
+    <div className="mb-8 rounded-2xl border border-border/80 bg-[var(--surface)] p-6 shadow-[0_1px_3px_rgba(15,23,42,0.06)] sm:p-8">
       <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between lg:gap-10">
         <div className="flex justify-center lg:hidden">
           <LogoMark size="pageHero" className="shrink-0" />
         </div>
         <div className="min-w-0 flex-1">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-accent-text">
+          <p className="text-xs font-semibold text-accent-text">
             {dateLine}
           </p>
-          <h1 className="mt-3 text-balance text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-4xl lg:text-[2.5rem] lg:leading-tight">
+          <h1 className="mt-3 text-balance text-2xl font-bold tracking-tight text-fg sm:text-4xl lg:text-[2.5rem] lg:leading-tight">
             Ve todos los lados de cada noticia
           </h1>
-          <p className="mt-4 max-w-2xl text-pretty text-lg leading-relaxed text-zinc-600 dark:text-zinc-400">
+          <p className="mt-4 max-w-2xl text-pretty text-lg leading-relaxed text-fg-muted">
             Agrupamos la misma historia desde varios medios españoles y mostramos
             cómo se reparte la cobertura en el espectro editorial (referencia
             orientativa).{" "}
             <Link
               href="/medios"
-              className="font-semibold text-accent-text underline decoration-emerald-300/80 underline-offset-[3px] transition hover:text-fg hover:decoration-emerald-500 dark:decoration-emerald-700"
+              className="font-semibold text-accent-text underline decoration-accent/40 underline-offset-[3px] transition hover:text-fg hover:decoration-accent"
             >
               Medios
             </Link>{" "}
             ·{" "}
             <Link
               href="/feed"
-              className="font-semibold text-accent-text underline decoration-emerald-300/80 underline-offset-[3px] transition hover:text-fg hover:decoration-emerald-500 dark:decoration-emerald-700"
+              className="font-semibold text-accent-text underline decoration-accent/40 underline-offset-[3px] transition hover:text-fg hover:decoration-accent"
             >
               Para ti
             </Link>{" "}
             ·{" "}
             <Link
               href="/angulo-muerto"
-              className="font-semibold text-accent-text underline decoration-emerald-300/80 underline-offset-[3px] transition hover:text-fg hover:decoration-emerald-500 dark:decoration-emerald-700"
+              className="font-semibold text-accent-text underline decoration-accent/40 underline-offset-[3px] transition hover:text-fg hover:decoration-accent"
             >
               Ángulo muerto
             </Link>

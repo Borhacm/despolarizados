@@ -77,7 +77,7 @@ function NavAuth() {
     return (
       <div className="flex max-w-[min(100%,12rem)] items-center gap-2">
         <span
-          className="hidden truncate text-xs text-fg-muted dark:text-zinc-400 sm:inline"
+          className="hidden truncate text-xs text-fg-muted sm:inline"
           title={userEmail}
         >
           {userEmail}
@@ -86,7 +86,7 @@ function NavAuth() {
           type="button"
           onClick={() => void logout()}
           disabled={pending}
-          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg px-2.5 py-2 text-sm font-medium text-zinc-600 transition hover:bg-zinc-100 hover:text-zinc-900 disabled:opacity-50 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100 sm:min-h-0 sm:min-w-0"
+          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg px-2.5 py-2 text-sm font-medium text-fg-muted transition hover:bg-surface-hover hover:text-fg disabled:opacity-50 sm:min-h-0 sm:min-w-0"
         >
           {pending ? "…" : "Salir"}
         </button>
@@ -97,7 +97,7 @@ function NavAuth() {
   return (
     <Link
       href="/login"
-      className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg p-2 text-zinc-600 transition hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100 sm:min-h-0 sm:min-w-0"
+      className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg p-2 text-fg-muted transition hover:bg-surface-hover hover:text-fg sm:min-h-0 sm:min-w-0"
       aria-label="Iniciar sesión"
       title="Iniciar sesión"
     >
@@ -141,7 +141,7 @@ export function Nav() {
   }, [router]);
 
   return (
-    <header className="sticky top-0 z-sticky border-b border-zinc-200/90 bg-white/90 pt-[env(safe-area-inset-top)] shadow-[0_1px_0_rgba(15,23,42,0.04)] backdrop-blur-md dark:border-zinc-800 dark:bg-zinc-950/90 dark:shadow-[0_1px_0_rgba(0,0,0,0.35)]">
+    <header className="sticky top-0 z-sticky border-b border-border/90 bg-surface/90 pt-[env(safe-area-inset-top)] shadow-hairline backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-6">
         <div className="flex min-w-0 items-center justify-between gap-3">
           <Link
@@ -153,13 +153,13 @@ export function Nav() {
               className="!h-9 !w-9 sm:!h-12 sm:!w-12"
             />
             <span className="min-w-0">
-              <span className="block truncate bg-gradient-to-br from-zinc-900 via-zinc-800 to-zinc-700 bg-clip-text text-lg font-extrabold tracking-tight text-transparent dark:from-zinc-50 dark:via-zinc-100 dark:to-zinc-300 sm:text-xl">
+              <span className="block truncate font-display text-lg font-semibold tracking-tight text-fg sm:text-xl">
                 Despolarizados
               </span>
-              <span className="mt-0.5 block text-xs font-medium leading-snug text-fg-muted sm:hidden dark:text-zinc-400">
+              <span className="mt-0.5 block text-xs font-medium leading-snug text-fg-muted sm:hidden">
                 Noticias con contexto
               </span>
-              <span className="mt-1 hidden max-w-[min(100%,20rem)] text-pretty text-sm font-medium leading-snug text-fg-muted dark:text-zinc-400 sm:block">
+              <span className="mt-1 hidden max-w-[min(100%,20rem)] text-pretty text-sm font-medium leading-snug text-fg-muted sm:block">
                 Agregador de noticias para evitar sesgos
               </span>
             </span>
@@ -211,8 +211,8 @@ function NavLink({
       href={href}
       className={
         active
-          ? `${navLinkBase} bg-emerald-50 font-semibold text-emerald-800 ring-1 ring-emerald-200/80 dark:bg-emerald-950/50 dark:text-emerald-200 dark:ring-emerald-800/80`
-          : `${navLinkBase} font-medium text-zinc-600 transition hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100`
+          ? `${navLinkBase} bg-accent-soft font-semibold text-accent-text`
+          : `${navLinkBase} font-medium text-fg-muted transition hover:bg-surface-hover hover:text-fg`
       }
       aria-current={active ? "page" : undefined}
     >
