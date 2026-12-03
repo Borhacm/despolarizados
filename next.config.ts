@@ -17,24 +17,37 @@ const nextConfig: NextConfig = {
    * páginas dinámicas, pero no esta cabecera). Ninguna de estas rutas lee la sesión.
    */
   async headers() {
+    // Listados que cambian con cada ingesta: como mucho 2 min desfasados.
     const cdn = [
       {
         key: "Vercel-CDN-Cache-Control",
         value: "public, s-maxage=60, stale-while-revalidate=60",
       },
     ];
-    // Imágenes para compartir: generarlas cuesta ~3 s; una hora de caché basta.
+    // Fichas de historia: hay decenas de miles y los rastreadores las recorren todas.
+    // Cada fallo de caché ejecuta una función con varias consultas, y en el plan Hobby
+    // ese consumo es lo que puede pausar el proyecto. Una hora de caché lo reduce mucho;
+    // a cambio, la ficha de una historia muy activa puede ir hasta 1 h por detrás de su
+    // tarjeta en la portada.
+    const historia = [
+      {
+        key: "Vercel-CDN-Cache-Control",
+        value: "public, s-maxage=3600, stale-while-revalidate=3600",
+      },
+    ];
+    // Imágenes para compartir: generarlas cuesta ~3 s de CPU; casi nunca cambian.
     const images = [
       {
         key: "Vercel-CDN-Cache-Control",
-        value: "public, s-maxage=3600, stale-while-revalidate=86400",
+        value: "public, s-maxage=86400, stale-while-revalidate=604800",
       },
     ];
     return [
-      ...["/", "/angulo-muerto", "/medios", "/historia/:id"].map((source) => ({
+      ...["/", "/angulo-muerto", "/medios"].map((source) => ({
         source,
         headers: cdn,
       })),
+      { source: "/historia/:id", headers: historia },
       ...[
         "/opengraph-image",
         "/historia/:id/opengraph-image",
