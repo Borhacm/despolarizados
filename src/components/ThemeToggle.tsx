@@ -8,15 +8,17 @@ function readDomTheme(): ThemeChoice {
   return document.documentElement.classList.contains("dark") ? "dark" : "light";
 }
 
+/**
+ * Dos estados (Modern Web Guidance, "dark-mode-toggle"): si el tema elegido coincide con el
+ * del sistema se borra la preferencia y la web vuelve a seguir al sistema; si es el contrario,
+ * se guarda literalmente.
+ */
 function applyTheme(theme: ThemeChoice) {
-  const root = document.documentElement;
-  if (theme === "dark") {
-    root.classList.add("dark");
-  } else {
-    root.classList.remove("dark");
-  }
+  document.documentElement.classList.toggle("dark", theme === "dark");
+  const system: ThemeChoice = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
   try {
-    localStorage.setItem(THEME_STORAGE_KEY, theme);
+    if (theme === system) localStorage.removeItem(THEME_STORAGE_KEY);
+    else localStorage.setItem(THEME_STORAGE_KEY, theme);
   } catch {
     /* ignore */
   }
@@ -31,6 +33,9 @@ export function ThemeToggle() {
       setMounted(true);
       setTheme(readDomTheme());
     });
+    const obs = new MutationObserver(() => setTheme(readDomTheme()));
+    obs.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    return () => obs.disconnect();
   }, []);
 
   const toggle = useCallback(() => {

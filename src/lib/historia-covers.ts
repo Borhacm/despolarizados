@@ -24,7 +24,7 @@ export async function fetchCoverImagesByHistoriaIds(
   if (error || !data?.length) return new Map();
 
   const canonical = new Map((hist ?? []).map((h) => [h.id as string, h.titulo_canonico as string]));
-  const sorted = [...data].sort((a, b) => {
+  const sorted = data.toSorted((a, b) => {
     const ta = a.fecha_pub ? new Date(a.fecha_pub as string).getTime() : 0;
     const tb = b.fecha_pub ? new Date(b.fecha_pub as string).getTime() : 0;
     return tb - ta;

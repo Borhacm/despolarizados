@@ -101,7 +101,7 @@ function summarize(groups: RegroupGroup[], targets: (string | null)[]) {
       .map((it) => `  - ${it.titulo.slice(0, 100)}`)
       .join("\n") +
     (!full && g.items.length > 12 ? `\n  … y ${g.items.length - 12} más` : "");
-  const biggest = [...groups].sort((a, b) => b.items.length - a.items.length).slice(0, 10);
+  const biggest = groups.toSorted((a, b) => b.items.length - a.items.length).slice(0, 10);
   console.log("\nGRUPOS MAYORES" + biggest.map(describe).join(""));
   if (show) {
     const re = new RegExp(show, "i");

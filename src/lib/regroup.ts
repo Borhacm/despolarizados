@@ -46,7 +46,7 @@ type Working = RegroupGroup & { porMedio: Map<string, number>; lastMs: number };
 
 function clusterPass(items: RegroupItem[], th: number, windowMs: number, maxPerMedio: number): Working[] {
   const out: Working[] = [];
-  const sorted = [...items].sort((a, b) => a.fechaMs - b.fechaMs);
+  const sorted = items.toSorted((a, b) => a.fechaMs - b.fechaMs);
   for (const it of sorted) {
     let best: Working | null = null;
     let bestScore = -1;
