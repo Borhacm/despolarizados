@@ -12,6 +12,7 @@ import { SkipLink } from "@bocalma/ds";
 import Script from "next/script";
 import { Suspense } from "react";
 import "./globals.css";
+import { dsDark, dsLight } from "@/lib/ds-tokens";
 
 // Tipografía elegida en el specimen de @bocalma/ds (docs/typography.md): titulares serif, lectura sans.
 const display = Source_Serif_4({ variable: "--font-display", subsets: ["latin", "latin-ext"], display: "swap" });
@@ -41,12 +42,14 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#09090b" },
-    { color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: dsDark.color.surface },
+    { color: dsLight.color.surface },
   ],
 };
 
-const themeInitScript = `(function(){try{var k=${JSON.stringify(THEME_STORAGE_KEY)};var t=localStorage.getItem(k);if(t==="dark"){document.documentElement.classList.add("dark")}else{document.documentElement.classList.remove("dark")}}catch(e){}})();`;
+// Sigue al sistema salvo que el usuario haya elegido lo contrario (modelo de dos estados de la
+// guía "dark-mode-toggle" de Modern Web Guidance). Escucha cambios del sistema y de otras pestañas.
+const themeInitScript = `(function(){var k=${JSON.stringify(THEME_STORAGE_KEY)},m=matchMedia("(prefers-color-scheme: dark)");function a(){var t=null;try{t=localStorage.getItem(k)}catch(e){}var d=t?t==="dark":m.matches;document.documentElement.classList.toggle("dark",d)}a();m.addEventListener("change",a);addEventListener("storage",function(e){if(e.key===k)a()})})();`;
 
 export default function RootLayout({
   children,

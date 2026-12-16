@@ -130,7 +130,7 @@ export default async function HistoriaPage(props: PageProps) {
 
   const medioMap = new Map((mediosCover ?? []).map((m) => [m.id, m]));
 
-  const artsBySpectrum = [...arts].sort((a, b) => {
+  const artsBySpectrum = arts.toSorted((a, b) => {
     const pa = sesgoToPosition(medioMap.get(a.medio_id)?.sesgo ?? "");
     const pb = sesgoToPosition(medioMap.get(b.medio_id)?.sesgo ?? "");
     return pa - pb;

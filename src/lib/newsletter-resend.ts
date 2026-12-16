@@ -92,6 +92,7 @@ const T = {
   muted: dsLight.color["fg-muted"],
   accent: dsLight.color["accent-text"],
   accentBtn: dsLight.color.accent,
+  accentBtnFg: dsLight.color["accent-fg"],
   izq: dsLight.spectrum.left,
   centro: dsLight.spectrum.center,
   der: dsLight.spectrum.right,
@@ -110,7 +111,7 @@ function coverageHtml(mix: CoverageMix | null): string {
     .map(([pct, color]) => `<td style="height:10px; width:${pct}%; background:${color}; font-size:0; line-height:0;">&nbsp;</td>`)
     .join("");
   const label = (name: string, pct: number, align: string) =>
-    `<td style="font-size:11px; color:${T.muted}; text-align:${align}; padding-top:5px; white-space:nowrap;">${name} <span style="color:#3f3f46; font-weight:600;">${pct}%</span></td>`;
+    `<td style="font-size:11px; color:${T.muted}; text-align:${align}; padding-top:5px; white-space:nowrap;">${name} <span style="color:${T.body}; font-weight:600;">${pct}%</span></td>`;
   return `
 <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="margin-top:14px; border-collapse:separate; border-radius:999px; overflow:hidden; background:${T.track};"><tr>${bar}</tr></table>
 <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="border-collapse:collapse;"><tr>
@@ -166,7 +167,7 @@ export function verificationEmailHtml(params: { verifyUrl: string; frequencyLabe
     ${kicker("Boletín")}
     <h1 style="margin:6px 0 0 0; font-size:22px; line-height:1.25; color:${T.ink};">Confirma tu suscripción</h1>
     <p style="margin:10px 0 0 0; font-size:15px; line-height:1.55; color:${T.body};">Has pedido recibir el ${escapeHtml(params.frequencyLabel)} de Despolarizados: las historias que más medios han contado y cómo se reparte su cobertura entre izquierda, centro y derecha.</p>
-    <p style="margin:18px 0 4px 0;"><a href="${escapeAttribute(params.verifyUrl)}" style="display:inline-block; background:${T.accentBtn}; color:#ffffff; padding:11px 20px; border-radius:999px; font-size:14px; font-weight:600; text-decoration:none;">Confirmar suscripción</a></p>`);
+    <p style="margin:18px 0 4px 0;"><a href="${escapeAttribute(params.verifyUrl)}" style="display:inline-block; background:${T.accentBtn}; color:${T.accentBtnFg}; padding:11px 20px; border-radius:999px; font-size:14px; font-weight:600; text-decoration:none;">Confirmar suscripción</a></p>`);
   return shell(inner, "Si no has pedido esta suscripción, ignora este correo: no te enviaremos nada más.");
 }
 
@@ -227,7 +228,7 @@ export function editionEmailHtml(params: {
       ${sec.items.map((i) => itemHtml(i, Boolean(sec.withImages))).join("")}`,
     )
     .join("");
-  const cta = `<tr><td align="center" style="padding:10px 0 4px 0;"><a href="${escapeAttribute(base)}" style="display:inline-block; background:${T.accentBtn}; color:#ffffff; padding:11px 22px; border-radius:999px; font-size:14px; font-weight:600; text-decoration:none;">Ver todas las historias</a></td></tr>`;
+  const cta = `<tr><td align="center" style="padding:10px 0 4px 0;"><a href="${escapeAttribute(base)}" style="display:inline-block; background:${T.accentBtn}; color:${T.accentBtnFg}; padding:11px 22px; border-radius:999px; font-size:14px; font-weight:600; text-decoration:none;">Ver todas las historias</a></td></tr>`;
   const footer = `La orientación de cada medio es una clasificación propia y orientativa (<a href="${escapeAttribute(base)}/metodologia" style="color:${T.muted};">cómo funciona</a>). Despolarizados es un proyecto de <a href="https://www.bocal.online/es" style="color:${T.muted};">Bocalma</a>.<br /><a href="${escapeAttribute(params.unsubscribeUrl)}" style="color:${T.muted};">Darme de baja</a>`;
   return shell(intro + sections + cta, footer);
 }
