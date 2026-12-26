@@ -1,7 +1,9 @@
+import { randomUUID } from "node:crypto";
 import Parser from "rss-parser";
 import type { Item } from "rss-parser";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { recomputeHistoria } from "@/lib/historia-recompute";
+import type { EmbeddingStore, HistoriaVectors } from "@/lib/embedding-store";
 import { embedTexts } from "@/lib/embeddings";
 import { getIngestClusterMode, type IngestClusterMode } from "@/lib/ingest-mode";
 import { shouldExcludeLowValueNews } from "@/lib/ingest-relevance";
@@ -127,6 +129,8 @@ export type IngestOptions = {
   shardTotal?: number;
   /** Función de embeddings; el modo `local` la inyecta desde el script de ingesta. */
   embed?: (texts: string[]) => Promise<number[][]>;
+  /** Copia local de embeddings para no volver a descargarlos en cada ejecución. */
+  store?: EmbeddingStore;
 };
 
 type Medio = {
@@ -195,14 +199,44 @@ type PoolEntry = {
   porMedio: Map<string, number>;
 };
 
+/** Vectores del pool: de la copia local si siguen vigentes; el resto, de la base de datos. */
+async function loadHistoriaVectors(
+  supabase: SupabaseClient,
+  rows: Record<string, unknown>[],
+  store: EmbeddingStore,
+): Promise<Map<string, HistoriaVectors>> {
+  const out = new Map<string, HistoriaVectors>();
+  const missing: string[] = [];
+  for (const h of rows) {
+    const id = h.id as string;
+    const vectors = store.getHistoria(id, h.updated_at as string);
+    if (vectors) out.set(id, vectors);
+    else missing.push(id);
+  }
+  for (let i = 0; i < missing.length; i += 100) {
+    const { data, error } = await supabase
+      .from("historias")
+      .select("id, updated_at, embedding, seed_embedding")
+      .in("id", missing.slice(i, i + 100));
+    if (error) throw error;
+    for (const h of data ?? []) {
+      const vectors = { embedding: parseVector(h.embedding), seed: parseVector(h.seed_embedding) };
+      store.setHistoria(h.id as string, h.updated_at as string, vectors);
+      out.set(h.id as string, vectors);
+    }
+  }
+  return out;
+}
+
 async function loadHistoriasPool(
   supabase: SupabaseClient,
   withEmbeddings: boolean,
+  store?: EmbeddingStore,
 ): Promise<PoolEntry[]> {
   const cutoff = new Date(Date.now() - LOOKBACK_DAYS * 86400000).toISOString();
-  const cols = withEmbeddings
+  const cols = withEmbeddings && !store
     ? "id, titulo_canonico, resumen_canonico, embedding, seed_embedding, article_count, ultima_pub, created_at"
-    : "id, titulo_canonico, resumen_canonico, article_count, ultima_pub, created_at";
+    : "id, titulo_canonico, resumen_canonico, article_count, ultima_pub, created_at, updated_at";
   const { data, error } = await supabase
     .from("historias")
     .select(cols)
@@ -212,12 +246,13 @@ async function loadHistoriasPool(
   if (error) throw error;
 
   const rows = (data ?? []) as unknown as Record<string, unknown>[];
+  const stored = withEmbeddings && store ? await loadHistoriaVectors(supabase, rows, store) : null;
   const pool: PoolEntry[] = rows.map((h) => ({
     id: h.id as string,
     titulo_canonico: h.titulo_canonico as string,
     resumen_canonico: (h.resumen_canonico as string | null) ?? null,
-    embedding: withEmbeddings ? parseVector(h.embedding) : null,
-    seed: withEmbeddings ? parseVector(h.seed_embedding) : null,
+    embedding: stored ? (stored.get(h.id as string)?.embedding ?? null) : parseVector(h.embedding),
+    seed: stored ? (stored.get(h.id as string)?.seed ?? null) : parseVector(h.seed_embedding),
     articleCount: (h.article_count as number) ?? 0,
     ultimaPubMs: new Date((h.ultima_pub ?? h.created_at) as string).getTime(),
     porMedio: new Map(),
@@ -374,7 +409,7 @@ export async function runIngest(
   if (!embed && clusterMode !== "lexical") {
     errors.push(`Modo ${clusterMode} sin función de embeddings: se agrupa por léxico.`);
   }
-  const pool = await loadHistoriasPool(supabase, clusterMode !== "lexical");
+  const pool = await loadHistoriasPool(supabase, clusterMode !== "lexical", options.store);
   const poolById = new Map(pool.map((p) => [p.id, p]));
   const fetched = await fetchFeedsConcurrently(scheduledFeeds, deadlineMs);
 
@@ -489,8 +524,8 @@ export async function runIngest(
                 .from("historias")
                 .update(
                   firstEmbedding
-                    ? { embedding: entry.embedding, seed_embedding: embedding }
-                    : { embedding: entry.embedding },
+                    ? { embedding: entry.embedding, seed_embedding: embedding, updated_at: now }
+                    : { embedding: entry.embedding, updated_at: now },
                 )
                 .eq("id", historiaId);
               if (upErr) throw upErr;
@@ -531,7 +566,9 @@ export async function runIngest(
             poolById.set(historiaId, entry);
           }
 
+          const articuloId = randomUUID();
           const { error: insErr } = await supabase.from("articulos").insert({
+            id: articuloId,
             historia_id: historiaId,
             medio_id: medio.id,
             titulo: c.title,
@@ -542,11 +579,16 @@ export async function runIngest(
             embedding,
           });
           if (insErr) throw insErr;
+          if (embedding) options.store?.setArticulo(articuloId, embedding);
           touched.add(historiaId);
           articlesInserted += 1;
         }
       } finally {
-        for (const hid of touched) await recomputeHistoria(supabase, hid);
+        for (const hid of touched) {
+          const updatedAt = await recomputeHistoria(supabase, hid, options.store);
+          const entry = poolById.get(hid);
+          if (entry) options.store?.setHistoria(hid, updatedAt, { embedding: entry.embedding, seed: entry.seed });
+        }
       }
       if (timedOutEarly) break;
     } catch (e) {

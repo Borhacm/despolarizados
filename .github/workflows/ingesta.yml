@@ -37,6 +37,13 @@ jobs:
         with:
           path: .cache/transformers
           key: transformers-multilingual-e5-small-q8-v1
+      # Vectores ya descargados: sin esto, cada ejecución bajaba miles de Supabase. La clave
+      # cambia siempre (las cachés no se sobrescriben) y se restaura la más reciente.
+      - uses: actions/cache@v4
+        with:
+          path: .cache/embeddings
+          key: embeddings-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: embeddings-v1-
       - run: npm run ingest
       # Une historias del mismo hecho que la ingesta dejó partidas (últimos 3 días).
       - run: npm run reagrupar -- 3 --apply

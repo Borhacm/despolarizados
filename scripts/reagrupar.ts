@@ -4,10 +4,11 @@ import { resolve } from "node:path";
 config({ path: resolve(process.cwd(), ".env.local"), override: true, quiet: true });
 
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { loadArticuloEmbeddings } from "../src/lib/articulo-embeddings";
 import { recomputeHistoria } from "../src/lib/historia-recompute";
 import { regroupItems, type RegroupGroup, type RegroupItem } from "../src/lib/regroup";
 import { createServiceClient } from "../src/lib/supabase/service";
-import { parseVector } from "../src/lib/vector";
+import { openEmbeddingCache } from "./embedding-cache";
 import { disposeLocalEmbeddings, embedTextsLocal } from "./local-embeddings";
 
 /**
@@ -29,7 +30,6 @@ type ArtRow = {
   resumen: string | null;
   fecha_pub: string | null;
   created_at: string;
-  embedding: unknown;
 };
 
 const args = process.argv.slice(2);
@@ -37,6 +37,7 @@ const days = Number.parseInt(args.find((a) => /^\d+$/.test(a)) ?? "3", 10);
 const apply = args.includes("--apply");
 const show = args.find((a) => a.startsWith("--show="))?.slice(7);
 const full = args.includes("--full");
+const store = openEmbeddingCache();
 
 async function loadArticles(sb: SupabaseClient): Promise<ArtRow[]> {
   const since = new Date(Date.now() - days * 86400000).toISOString();
@@ -44,7 +45,7 @@ async function loadArticles(sb: SupabaseClient): Promise<ArtRow[]> {
   for (let from = 0; ; from += 1000) {
     const { data, error } = await sb
       .from("articulos")
-      .select("id, historia_id, medio_id, titulo, resumen, fecha_pub, created_at, embedding")
+      .select("id, historia_id, medio_id, titulo, resumen, fecha_pub, created_at")
       .gte("fecha_pub", since)
       .order("fecha_pub")
       .range(from, from + 999);
@@ -138,15 +139,17 @@ async function applyChanges(
           withRetry(
             () => sb.from("articulos").update({ embedding: it.emb }).eq("id", it.id),
             "guardar embedding",
-          ),
+          ).then(() => store.setArticulo(it.id, it.emb)),
         ),
     );
     if (k % 250 === 0 && k > 0) console.log(`${k} embeddings guardados…`);
   }
   const touchedOld = new Set<string>();
   const finalIds: string[] = [];
+  const groupById = new Map<string, RegroupGroup>();
   for (let i = 0; i < groups.length; i++) {
     const g = groups[i]!;
+    const updatedAt = new Date().toISOString();
     let target = targets[i];
     const seedItem = g.items.find((it) => it.emb === g.seed) ?? g.items[0]!;
     if (!target) {
@@ -158,6 +161,7 @@ async function applyChanges(
           titulo_canonico: seedItem.titulo,
           embedding: g.centroid,
           seed_embedding: g.seed,
+          updated_at: updatedAt,
           importancia: 0,
           article_count: 0,
           medio_count: 0,
@@ -170,10 +174,16 @@ async function applyChanges(
     } else {
       const id = target;
       await withRetry(
-        () => sb.from("historias").update({ embedding: g.centroid, seed_embedding: g.seed }).eq("id", id),
+        () =>
+          sb
+            .from("historias")
+            .update({ embedding: g.centroid, seed_embedding: g.seed, updated_at: updatedAt })
+            .eq("id", id),
         "actualizar historia",
       );
     }
+    groupById.set(target, g);
+    store.setHistoria(target, updatedAt, { embedding: g.centroid, seed: g.seed });
     const moving = g.items.filter((it) => it.historiaId !== target);
     for (const it of moving) if (it.historiaId) touchedOld.add(it.historiaId);
     // Solo se recalculan las historias que ganan artículos (o son nuevas); recalcular las
@@ -207,7 +217,9 @@ async function applyChanges(
   for (const hid of finalIds) {
     for (let attempt = 1; ; attempt++) {
       try {
-        await recomputeHistoria(sb, hid);
+        const updatedAt = await recomputeHistoria(sb, hid, store);
+        const g = groupById.get(hid);
+        if (g) store.setHistoria(hid, updatedAt, { embedding: g.centroid, seed: g.seed });
         break;
       } catch (e) {
         if (attempt >= 4) throw e;
@@ -223,21 +235,22 @@ async function main() {
     ? createServiceClient()
     : createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!);
   const rows = await loadArticles(sb);
+  const embs = await loadArticuloEmbeddings(sb, rows.map((r) => r.id), store);
   const items: RegroupItem[] = rows.map((r) => ({
     id: r.id,
     historiaId: r.historia_id,
     medioId: r.medio_id,
     titulo: r.titulo,
     fechaMs: new Date(r.fecha_pub ?? r.created_at).getTime(),
-    emb: parseVector(r.embedding) ?? [],
+    emb: embs.get(r.id) ?? [],
   }));
   const missing = items.filter((it) => it.emb.length === 0);
   if (missing.length > 0) {
     const byId = new Map(rows.map((r) => [r.id, r]));
-    const embs = await embedTextsLocal(
+    const computed = await embedTextsLocal(
       missing.map((it) => `${it.titulo}\n${(byId.get(it.id)?.resumen ?? "").slice(0, 300)}`),
     );
-    missing.forEach((it, i) => (it.emb = embs[i] ?? []));
+    missing.forEach((it, i) => (it.emb = computed[i] ?? []));
   }
   console.log(`${items.length} artículos de los últimos ${days} días (${missing.length} sin embedding previo).`);
 
@@ -246,7 +259,8 @@ async function main() {
   summarize(groups, targets);
 
   if (apply) await applyChanges(sb, groups, targets, missing);
-  else console.log("\nEnsayo: no se ha escrito nada. Añade --apply para aplicar.");
+  store.save();
+  if (!apply) console.log("\nEnsayo: no se ha escrito nada. Añade --apply para aplicar.");
 }
 
 main()
