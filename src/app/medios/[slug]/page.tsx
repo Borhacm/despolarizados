@@ -43,7 +43,7 @@ export default async function MedioDetailPage(props: PageProps) {
 
   const { data: medio, error } = await supabase
     .from("medios")
-    .select("*")
+    .select("id, nombre, sesgo, ownership, prioridad")
     .eq("slug", slug)
     .maybeSingle();
 
@@ -89,6 +89,7 @@ export default async function MedioDetailPage(props: PageProps) {
   return (
     <main id="main" tabIndex={-1} className="mx-auto max-w-6xl flex-1 overflow-x-clip px-4 py-10 sm:px-6">
       <Link
+        prefetch={false}
         href="/medios"
         className={`inline-flex min-h-[44px] items-center text-sm sm:min-h-0 ${esCentro ? `text-fg-muted ${linkAccent}` : linkEmerald}`}
       >
@@ -160,6 +161,7 @@ export default async function MedioDetailPage(props: PageProps) {
               {a.historia_id ? (
                 <p className="mt-1 text-xs">
                   <Link
+                    prefetch={false}
                     href={`/historia/${a.historia_id}`}
                     className={
                       esCentro

@@ -4,7 +4,7 @@ import {
   type CoverageMix,
 } from "@/lib/coverage-mix";
 import { fetchCoverImagesByHistoriaIds } from "@/lib/historia-covers";
-import type { HistoriaRow } from "@/lib/types";
+import { HISTORIA_COLUMNS, type HistoriaRow } from "@/lib/types";
 
 export const INSTAGRAM_DOMINANT_MIN = 68;
 const MAX_TITLE = 120;
@@ -68,7 +68,7 @@ export async function buildInstagramBrief(params: {
   const pool = params.pool ?? 150;
   const { data, error } = await params.supabase
     .from("historias")
-    .select("*")
+    .select(HISTORIA_COLUMNS)
     .gte("medio_count", 2)
     .order("importancia", { ascending: false })
     .limit(pool);

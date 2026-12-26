@@ -1,5 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { ventanaToSince } from "@/lib/search-sanitize";
+import { HISTORIA_COLUMNS } from "@/lib/types";
 
 export type HistoriaListFilters = {
   /** Si se pasa array vacío, el caller debe haber devuelto antes sin consultar. */
@@ -15,8 +16,9 @@ export type HistoriaListFilters = {
 export function buildHistoriasSelect(
   supabase: SupabaseClient,
   filters: HistoriaListFilters,
+  columns: string = HISTORIA_COLUMNS,
 ) {
-  let q = supabase.from("historias").select("*");
+  let q = supabase.from("historias").select(columns);
 
   if (filters.idsIn && filters.idsIn.length > 0) {
     q = q.in("id", filters.idsIn);

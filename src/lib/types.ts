@@ -10,6 +10,13 @@ export type MedioRow = {
   active: boolean;
 };
 
+/**
+ * Columnas de `HistoriaRow`. No usar `select("*")` en historias ni articulos: arrastra
+ * los embeddings y el vector de búsqueda (varios KB por fila) y agota el tráfico de Supabase.
+ */
+export const HISTORIA_COLUMNS =
+  "id, titulo_canonico, resumen_canonico, temas, importancia, primera_pub, ultima_pub, article_count, medio_count, created_at";
+
 export type HistoriaRow = {
   id: string;
   titulo_canonico: string;

@@ -17,32 +17,37 @@ const nextConfig: NextConfig = {
    * páginas dinámicas, pero no esta cabecera). Ninguna de estas rutas lee la sesión.
    */
   async headers() {
-    // Listados que cambian con cada ingesta: como mucho 2 min desfasados.
+    // Listados que cambian con cada ingesta, que corre unas pocas veces al día.
     const cdn = [
       {
         key: "Vercel-CDN-Cache-Control",
-        value: "public, s-maxage=60, stale-while-revalidate=60",
+        value: "public, s-maxage=600, stale-while-revalidate=3600",
       },
     ];
-    // Fichas de historia: hay decenas de miles y los rastreadores las recorren todas.
-    // Cada fallo de caché ejecuta una función con varias consultas, y en el plan Hobby
-    // ese consumo es lo que puede pausar el proyecto. Una hora de caché lo reduce mucho;
-    // a cambio, la ficha de una historia muy activa puede ir hasta 1 h por detrás de su
-    // tarjeta en la portada.
+    // Fichas de historia: hay miles y los rastreadores las recorren todas. Cada fallo de
+    // caché ejecuta una función con varias consultas, y en el plan Hobby ese consumo pausa
+    // la cuenta entera (pasó el 26-12-2026). A cambio, una ficha puede ir horas por detrás
+    // de su tarjeta en la portada.
     const historia = [
       {
         key: "Vercel-CDN-Cache-Control",
-        value: "public, s-maxage=3600, stale-while-revalidate=3600",
+        value: "public, s-maxage=21600, stale-while-revalidate=86400",
       },
     ];
     // Imágenes para compartir: generarlas cuesta ~3 s de CPU; casi nunca cambian.
     const images = [
       {
         key: "Vercel-CDN-Cache-Control",
-        value: "public, s-maxage=86400, stale-while-revalidate=604800",
+        value: "public, s-maxage=604800, stale-while-revalidate=2592000",
       },
     ];
     return [
+      {
+        source: "/logo.svg",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=2592000" },
+        ],
+      },
       ...["/", "/angulo-muerto", "/medios"].map((source) => ({
         source,
         headers: cdn,

@@ -23,25 +23,13 @@ export default async function MediosPage() {
 
   const { data: medios, error } = await supabase
     .from("medios")
-    .select("*")
+    .select("id, nombre, slug, rss_urls, sesgo, factualidad, ownership")
     .eq("active", true)
     .order("prioridad", { ascending: false })
     .order("nombre", { ascending: true });
 
-  if (error) {
-    return (
-      <main id="main" tabIndex={-1} className="mx-auto max-w-3xl flex-1 overflow-x-clip px-4 py-16">
-        <div className="rounded-2xl border border-danger bg-danger-soft p-6 text-danger-text">
-          <p className="font-semibold">Error al cargar medios</p>
-          <p className="mt-2 font-mono text-sm opacity-90">{error.message}</p>
-          <p className="mt-4 text-sm opacity-80">
-            Comprueba RLS (lectura pública en <code>medios</code>) y que la
-            migración esté aplicada.
-          </p>
-        </div>
-      </main>
-    );
-  }
+  // Un 500 no se cachea en la CDN; una página de error con 200, sí.
+  if (error) throw new Error(`Error al cargar medios: ${error.message}`);
 
   const list = medios ?? [];
 
@@ -58,6 +46,7 @@ export default async function MediosPage() {
           <p className="mt-2 max-w-2xl text-fg-muted">
             Cada tarjeta resume la orientación editorial (orientativa, ver{" "}
             <Link
+              prefetch={false}
               href="/metodologia"
               className="font-medium text-accent-text underline decoration-accent/40 underline-offset-2 hover:text-fg"
             >
@@ -66,6 +55,7 @@ export default async function MediosPage() {
             ) y el grupo propietario. Pulsa en un medio para ver el detalle y
             seguirlo en{" "}
             <Link
+              prefetch={false}
               href="/feed"
               className="font-semibold text-accent-text underline decoration-accent/40 underline-offset-2 hover:text-fg"
             >

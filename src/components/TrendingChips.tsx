@@ -27,6 +27,7 @@ export function TrendingChips({
       {terms.map((term, i) => (
         <li key={`${term.q}-${i}`} className="min-w-0 max-w-full">
           <Link
+            prefetch={false}
             href={`${base}?q=${encodeURIComponent(term.q)}`}
             data-ev="trending_click"
             data-ev-search-term={term.q}

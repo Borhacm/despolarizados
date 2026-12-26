@@ -27,16 +27,8 @@ export default async function AnguloMuertoPage() {
 
   const base = getAppBaseUrl();
 
-  let rows: Awaited<ReturnType<typeof fetchBlindspotHistorias>> = [];
-  try {
-    rows = await fetchBlindspotHistorias(supabase, { limit: 24 });
-  } catch {
-    return (
-      <main id="main" tabIndex={-1} className="mx-auto max-w-3xl flex-1 overflow-x-clip px-4 py-16 text-center text-danger-text">
-        Error al cargar historias.
-      </main>
-    );
-  }
+  // Si falla, que lance: un 500 no se cachea en la CDN; una página de error con 200, sí.
+  const rows = await fetchBlindspotHistorias(supabase, { limit: 24 });
 
   const ids = rows.map((r) => r.id);
   const covers = await fetchCoverImagesByHistoriaIds(supabase, ids);
@@ -60,6 +52,7 @@ export default async function AnguloMuertoPage() {
             </p>
             <p className="mt-4 text-sm text-fg-muted">
               <Link
+                prefetch={false}
                 href="/"
                 className="font-medium text-accent-text underline decoration-accent/40 underline-offset-2 hover:text-fg"
               >

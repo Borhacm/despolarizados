@@ -20,6 +20,8 @@ import { snippet } from "@/lib/snippet";
 
 export const dynamic = "force-dynamic";
 
+const UUID_RE = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
+
 type PageProps = { params: Promise<{ id: string }> };
 
 export async function generateMetadata({
@@ -94,6 +96,7 @@ export async function generateMetadata({
 
 export default async function HistoriaPage(props: PageProps) {
   const { id } = await props.params;
+  if (!UUID_RE.test(id)) notFound();
   const supabase = createPublicClient();
   if (!supabase) {
     return (
@@ -105,17 +108,22 @@ export default async function HistoriaPage(props: PageProps) {
 
   const { data: historia, error: hErr } = await supabase
     .from("historias")
-    .select("*")
+    .select("titulo_canonico, resumen_canonico, medio_count, article_count")
     .eq("id", id)
     .maybeSingle();
 
-  if (hErr || !historia) notFound();
+  // Un fallo de la base de datos no es un 404: la CDN guardaría ese 404 durante horas y los
+  // buscadores darían la historia por borrada. Con un 500 no se cachea nada.
+  if (hErr) throw new Error(`Error al cargar la historia: ${hErr.message}`);
+  if (!historia) notFound();
 
-  const { data: articulos } = await supabase
+  const { data: articulos, error: aErr } = await supabase
     .from("articulos")
-    .select("*")
+    .select("id, medio_id, titulo, url, fecha_pub, imagen_url")
     .eq("historia_id", id)
     .order("fecha_pub", { ascending: true, nullsFirst: false });
+
+  if (aErr) throw new Error(`Error al cargar los artículos: ${aErr.message}`);
 
   const arts = articulos ?? [];
   const medioIds = [...new Set(arts.map((a) => a.medio_id))];
@@ -124,7 +132,7 @@ export default async function HistoriaPage(props: PageProps) {
     medioIds.length > 0
       ? await supabase
           .from("medios")
-          .select("*")
+          .select("id, nombre, slug, sesgo")
           .in("id", medioIds)
       : { data: [] };
 
@@ -174,6 +182,7 @@ export default async function HistoriaPage(props: PageProps) {
       <div className="mb-10 space-y-5">
         <div className="mx-auto max-w-3xl space-y-5">
           <Link
+            prefetch={false}
             href="/"
             className="inline-flex min-h-[44px] items-center text-sm font-semibold text-accent-text decoration-accent/40 underline-offset-2 hover:underline sm:min-h-0"
           >
@@ -250,6 +259,7 @@ export default async function HistoriaPage(props: PageProps) {
                   <div className="min-w-0">
                     {m?.slug ? (
                       <Link
+                        prefetch={false}
                         href={`/medios/${m.slug}`}
                         className="font-semibold text-fg hover:text-fg hover:underline"
                       >
@@ -315,6 +325,7 @@ export default async function HistoriaPage(props: PageProps) {
                       <td className="px-4 py-3">
                         {m?.slug ? (
                           <Link
+                            prefetch={false}
                             href={`/medios/${m.slug}`}
                             className="font-semibold text-fg hover:text-fg hover:underline"
                           >
@@ -405,6 +416,7 @@ export default async function HistoriaPage(props: PageProps) {
                   className="flex items-center justify-between rounded-xl border border-border/90 bg-bg-subtle/90 px-4 py-3"
                 >
                   <Link
+                    prefetch={false}
                     href={`/medios/${m.slug}`}
                     className="font-semibold text-fg hover:text-fg hover:underline"
                   >

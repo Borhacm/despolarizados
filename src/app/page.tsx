@@ -13,7 +13,7 @@ import {
   parseOrientacionFiltro,
 } from "@/lib/orientacion-filter";
 import { sanitizeSearchInput } from "@/lib/search-sanitize";
-import type { HistoriaRow } from "@/lib/types";
+import { HISTORIA_COLUMNS, type HistoriaRow } from "@/lib/types";
 import { getAppBaseUrl } from "@/lib/app-base-url";
 import { createPublicClient } from "@/lib/supabase/public";
 import { HistoriasEmptyState } from "@/components/HistoriasEmptyState";
@@ -44,6 +44,9 @@ export const metadata: Metadata = {
 
 const MAX_IN = 1000;
 const HYBRID_CANDIDATE_LIMIT = 600;
+const RANKING_COLUMNS = "id, importancia, ultima_pub, created_at";
+
+type RankingRow = Pick<HistoriaRow, "id" | "importancia" | "ultima_pub" | "created_at">;
 
 type HomeOrderMode = "ultimas" | "relevantes";
 
@@ -232,34 +235,44 @@ export default async function Home({ searchParams }: PageProps) {
   let hasMore = false;
 
   async function runQuery(searchMode: "fts" | "ilike") {
-    const listQuery = buildHistoriasSelect(supabaseClient, {
-      ...filterBase,
-      searchMode,
-    });
-
     if (orden === "relevantes") {
+      const listQuery = buildHistoriasSelect(supabaseClient, { ...filterBase, searchMode });
       const ordered = listQuery.order("importancia", { ascending: false });
       const res = await ordered.range(from, to);
       return {
-        data: (res.data ?? []) as HistoriaRow[],
+        data: (res.data ?? []) as unknown as HistoriaRow[],
         error: res.error ? { message: res.error.message } : null,
         hasMoreLocal: (res.data ?? []).length === HISTORIAS_PAGE_SIZE,
       };
     }
 
-    // Hibrido: recencia + importancia (no 100% por fecha).
-    const res = await listQuery
+    // Hibrido: recencia + importancia (no 100% por fecha). Los candidatos se ordenan solo
+    // con las columnas del cálculo; las filas completas se piden para la página visible.
+    const res = await buildHistoriasSelect(
+      supabaseClient,
+      { ...filterBase, searchMode },
+      RANKING_COLUMNS,
+    )
       .order("ultima_pub", { ascending: false, nullsFirst: false })
       .limit(HYBRID_CANDIDATE_LIMIT);
     if (res.error) {
       return { data: [] as HistoriaRow[], error: { message: res.error.message }, hasMoreLocal: false };
     }
-    const candidates = (res.data ?? []) as HistoriaRow[];
+    const candidates = (res.data ?? []) as unknown as RankingRow[];
     const sorted = sortHistoriasHybrid(candidates);
+    const pageIds = sorted.slice(from, to + 1).map((r) => r.id);
+    const hasMoreLocal = sorted.length > to + 1 || candidates.length === HYBRID_CANDIDATE_LIMIT;
+    if (pageIds.length === 0) return { data: [] as HistoriaRow[], error: null, hasMoreLocal };
+
+    const full = await supabaseClient.from("historias").select(HISTORIA_COLUMNS).in("id", pageIds);
+    if (full.error) {
+      return { data: [] as HistoriaRow[], error: { message: full.error.message }, hasMoreLocal: false };
+    }
+    const byId = new Map(((full.data ?? []) as HistoriaRow[]).map((r) => [r.id, r]));
     return {
-      data: sorted.slice(from, to + 1),
+      data: pageIds.flatMap((id) => byId.get(id) ?? []),
       error: null,
-      hasMoreLocal: sorted.length > to + 1 || candidates.length === HYBRID_CANDIDATE_LIMIT,
+      hasMoreLocal,
     };
   }
 
@@ -269,21 +282,8 @@ export default async function Home({ searchParams }: PageProps) {
     ({ data: historias, error, hasMoreLocal: hasMore } = await runQuery("ilike"));
   }
 
-  if (error) {
-    return (
-      <main id="main" tabIndex={-1} className="mx-auto max-w-3xl flex-1 overflow-x-clip px-4 py-16 text-center">
-        <p className="font-medium text-danger-text">Error al cargar historias</p>
-        <p className="mt-2 font-mono text-sm text-danger-text">{error.message}</p>
-        <p className="mt-4 text-sm text-fg-muted">
-          Comprueba la migración inicial y, si buscas por texto, la migración FTS:{" "}
-          <code className="rounded bg-surface-hover px-1">
-            20260415000000_historias_fts.sql
-          </code>
-          .
-        </p>
-      </main>
-    );
-  }
+  // Con un 500 la CDN sigue sirviendo la última portada buena en vez de cachear el error.
+  if (error) throw new Error(`Error al cargar historias: ${error.message}`);
 
   const rows = historias ?? [];
 
@@ -413,14 +413,14 @@ export default async function Home({ searchParams }: PageProps) {
   );
 }
 
-function historiasTimestampMs(h: HistoriaRow): number {
+function historiasTimestampMs(h: RankingRow): number {
   const raw = h.ultima_pub ?? h.created_at ?? null;
   if (!raw) return 0;
   const t = new Date(raw).getTime();
   return Number.isFinite(t) ? t : 0;
 }
 
-function sortHistoriasHybrid(rows: HistoriaRow[]): HistoriaRow[] {
+function sortHistoriasHybrid(rows: RankingRow[]): RankingRow[] {
   if (rows.length <= 1) return rows;
   const maxImportance = rows.reduce(
     (m, r) => Math.max(m, Math.max(0, Number(r.importancia ?? 0))),
@@ -482,6 +482,7 @@ function HomeOrderTabs({
   return (
     <div className="flex flex-wrap items-center gap-2">
       <Link
+        prefetch={false}
         href={mkHref("ultimas")}
         data-ev="sort_change"
         data-ev-sort-order="ultimas"
@@ -490,6 +491,7 @@ function HomeOrderTabs({
         Ultimas
       </Link>
       <Link
+        prefetch={false}
         href={mkHref("relevantes")}
         data-ev="sort_change"
         data-ev-sort-order="relevantes"
@@ -527,6 +529,7 @@ function HomeHeader({ stats }: { stats: CatalogStats }) {
             cómo se reparte la cobertura en el espectro editorial (referencia
             orientativa).{" "}
             <Link
+              prefetch={false}
               href="/medios"
               className="font-semibold text-accent-text underline decoration-accent/40 underline-offset-[3px] transition hover:text-fg hover:decoration-accent"
             >
@@ -534,6 +537,7 @@ function HomeHeader({ stats }: { stats: CatalogStats }) {
             </Link>{" "}
             ·{" "}
             <Link
+              prefetch={false}
               href="/feed"
               className="font-semibold text-accent-text underline decoration-accent/40 underline-offset-[3px] transition hover:text-fg hover:decoration-accent"
             >
@@ -541,6 +545,7 @@ function HomeHeader({ stats }: { stats: CatalogStats }) {
             </Link>{" "}
             ·{" "}
             <Link
+              prefetch={false}
               href="/angulo-muerto"
               className="font-semibold text-accent-text underline decoration-accent/40 underline-offset-[3px] transition hover:text-fg hover:decoration-accent"
             >

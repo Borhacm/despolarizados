@@ -41,6 +41,7 @@ export function MediosEmptyState() {
         <li>
           Recarga esta página. Opcional: añade más desde{" "}
           <Link
+            prefetch={false}
             href={ADMIN_HUB_PATH}
             className="font-medium text-accent-text underline decoration-accent/40 underline-offset-2 hover:text-fg"
           >

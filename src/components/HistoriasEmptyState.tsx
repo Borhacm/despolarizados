@@ -16,7 +16,7 @@ export function HistoriasEmptyState({
             Fecha → Cualquier momento
           </strong>
           , quitar la búsqueda o{" "}
-          <Link href="/" className="font-medium text-accent-text underline decoration-accent/40 underline-offset-2 hover:text-fg">
+          <Link prefetch={false} href="/" className="font-medium text-accent-text underline decoration-accent/40 underline-offset-2 hover:text-fg">
             limpiar
           </Link>
           .
@@ -59,6 +59,7 @@ export function HistoriasEmptyState({
         <li>
           Ejecuta la ingesta desde el panel:{" "}
           <Link
+            prefetch={false}
             href={ADMIN_HUB_PATH}
             className="font-medium text-accent-text underline decoration-accent/40 underline-offset-2 hover:text-fg"
           >
@@ -76,7 +77,7 @@ export function HistoriasEmptyState({
       <p className="mt-4 text-xs text-fg-muted">
         La primera ejecución puede tardar un minuto o varios. Si falla, revisa la
         respuesta JSON o{" "}
-        <Link href="/medios" className="underline">
+        <Link prefetch={false} href="/medios" className="underline">
           que los medios tengan RSS
         </Link>
         .
