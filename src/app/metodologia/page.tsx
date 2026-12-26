@@ -131,7 +131,7 @@ export default async function MetodologiaPage() {
             <ul className="mt-2 space-y-1.5 text-sm">
               {(porLado.get(lado) ?? []).map((m) => (
                 <li key={m.slug} className="text-fg-secondary">
-                  <Link href={`/medios/${m.slug}`} className="hover:underline">
+                  <Link prefetch={false} href={`/medios/${m.slug}`} className="hover:underline">
                     {m.nombre}
                   </Link>
                   {m.ownership ? (

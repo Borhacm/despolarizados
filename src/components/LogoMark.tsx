@@ -1,7 +1,3 @@
-"use client";
-
-import { BRAND_LOGO_SVG } from "@/lib/brand-logo-svg";
-
 const SIZE = {
   /** Barra global: logo más grande junto al título */
   nav: "h-11 w-11 sm:h-12 sm:w-12",
@@ -30,15 +26,14 @@ type Props = {
 };
 
 /**
- * Marca Despolarizados: sin fondo; trazo en `currentColor` (emerald).
- * La máscara del logo usa blanco (#fff) para la forma visible y negro (#000)
- * en las dos “D” (recortes); no sustituir esos valores por colores de tema.
+ * Marca Despolarizados, pintada con el color de acento del tema. El SVG se carga como
+ * máscara desde `/logo.svg` y no se incrusta en el HTML: incrustado añadía 114 KB por
+ * aparición a cada página, y ese peso agotó el Fast Origin Transfer de Vercel.
  */
 export function LogoMark({ size = "nav", className }: Props) {
   return (
     <span
-      className={`inline-flex shrink-0 text-accent-text [&>svg]:block [&>svg]:h-full [&>svg]:w-full ${SIZE[size]} ${className ?? ""}`}
-      dangerouslySetInnerHTML={{ __html: BRAND_LOGO_SVG }}
+      className={`inline-block shrink-0 bg-accent-text [mask:url(/logo.svg)_center/contain_no-repeat] ${SIZE[size]} ${className ?? ""}`}
       aria-hidden
     />
   );

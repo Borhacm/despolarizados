@@ -67,6 +67,7 @@ export function FeedEmailSignup() {
         <p className="mt-3 text-pretty text-sm leading-relaxed text-fg-muted">
           Lo principal es{" "}
           <Link
+            prefetch={false}
             href="/login"
             className="font-semibold text-accent-text underline decoration-accent/40 underline-offset-2 hover:text-fg"
           >
@@ -177,12 +178,14 @@ export function FeedEmailSignup() {
         </p>
         <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <Link
+            prefetch={false}
             href="/medios"
             className="inline-flex min-h-[48px] items-center justify-center rounded-xl bg-inverse-bg px-4 py-2.5 text-center text-sm font-semibold text-inverse-fg transition hover:bg-inverse-bg"
           >
             Ir al catálogo de medios
           </Link>
           <Link
+            prefetch={false}
             href="/"
             className="inline-flex min-h-[48px] items-center justify-center rounded-xl border border-border px-4 py-2.5 text-sm font-semibold text-fg-secondary transition hover:bg-bg-subtle"
           >

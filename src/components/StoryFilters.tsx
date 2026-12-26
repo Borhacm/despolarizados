@@ -155,7 +155,7 @@ export function StoryFilters({
         <button type="submit" className="ds-button flex-1 lg:flex-initial" data-variant="primary" data-size={size}>
           Aplicar filtros
         </button>
-        <Link href={clear} className="ds-button flex-1 lg:flex-initial" data-variant="secondary" data-size={size}>
+        <Link prefetch={false} href={clear} className="ds-button flex-1 lg:flex-initial" data-variant="secondary" data-size={size}>
           Limpiar
         </Link>
       </div>

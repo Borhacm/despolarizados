@@ -29,6 +29,7 @@ export function PaginationBar({
     >
       {page > 1 ? (
         <Link
+          prefetch={false}
           href={href(page - 1)}
           className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-border px-4 py-2 text-sm font-medium text-fg transition hover:border-border hover:bg-accent-soft/80"
         >
@@ -47,6 +48,7 @@ export function PaginationBar({
       </span>
       {hasMore ? (
         <Link
+          prefetch={false}
           href={href(page + 1)}
           className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-border px-4 py-2 text-sm font-medium text-fg transition hover:border-border hover:bg-accent-soft/80"
         >

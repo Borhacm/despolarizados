@@ -14,6 +14,7 @@ config({
 import { getIngestClusterMode, ingestRequiresOpenAI } from "../src/lib/ingest-mode";
 import { runIngest } from "../src/lib/ingest";
 import { createServiceClient } from "../src/lib/supabase/service";
+import { openEmbeddingCache } from "./embedding-cache";
 
 async function main() {
   if (ingestRequiresOpenAI() && !process.env.OPENAI_API_KEY?.trim()) {
@@ -27,7 +28,9 @@ async function main() {
     getIngestClusterMode() === "local"
       ? (await import("./local-embeddings")).embedTextsLocal
       : undefined;
-  const result = await runIngest(supabase, { embed });
+  const store = embed ? openEmbeddingCache() : undefined;
+  const result = await runIngest(supabase, { embed, store });
+  store?.save();
   console.log(JSON.stringify(result, null, 2));
   // Un feed caído no es un fallo de la ejecución; sí lo es no procesar ninguno.
   // Salida explícita: onnxruntime (modo local) deja hilos vivos y el proceso no

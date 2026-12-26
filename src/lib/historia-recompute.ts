@@ -1,4 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { loadArticuloEmbeddings } from "@/lib/articulo-embeddings";
+import type { EmbeddingStore } from "@/lib/embedding-store";
 import { factualidadRank } from "@/lib/factualidad";
 import { sesgoLabelShort } from "@/lib/sesgo";
 import { decodeHtmlEntities } from "@/lib/html-entities";
@@ -68,18 +70,32 @@ function cleanSummary(text: string): string {
 /**
  * Recalcula titular/resumen canónico (mejor factualidad), fechas, contadores e
  * importancia a partir de los artículos enlazados. Usado por ingesta y admin.
+ * Devuelve el `updated_at` escrito, que valida los vectores guardados en `store`.
  */
 export async function recomputeHistoria(
   supabase: SupabaseClient,
   historiaId: string,
-): Promise<void> {
+  store?: EmbeddingStore,
+): Promise<string> {
   const { data: arts, error } = await supabase
     .from("articulos")
-    .select("id, titulo, resumen, fecha_pub, medio_id, embedding")
+    .select(
+      store
+        ? "id, titulo, resumen, fecha_pub, medio_id"
+        : "id, titulo, resumen, fecha_pub, medio_id, embedding",
+    )
     .eq("historia_id", historiaId);
 
   if (error) throw error;
-  const rows = arts ?? [];
+  const rows = (arts ?? []) as unknown as {
+    id: string;
+    titulo: string;
+    resumen: string | null;
+    fecha_pub: string | null;
+    medio_id: string;
+    embedding?: unknown;
+  }[];
+  const stored = store ? await loadArticuloEmbeddings(supabase, rows.map((r) => r.id), store) : null;
   const medioIds = [...new Set(rows.map((r) => r.medio_id as string))];
   const dates = rows
     .map((r) => r.fecha_pub)
@@ -104,7 +120,7 @@ export async function recomputeHistoria(
       titulo: r.titulo as string,
       resumen: (r.resumen as string | null) ?? null,
       rank: factualidadRank(medioMap.get(r.medio_id as string)?.factualidad ?? "media"),
-      emb: parseVector((r as { embedding?: unknown }).embedding),
+      emb: stored ? (stored.get(r.id) ?? null) : parseVector(r.embedding),
       fechaMs: r.fecha_pub ? new Date(r.fecha_pub as string).getTime() : Number.MAX_SAFE_INTEGER,
     })),
   );
@@ -125,6 +141,7 @@ export async function recomputeHistoria(
   ).size;
   const importancia = medio_count * 10 + (medio_count >= 2 ? lados * 8 : 0);
 
+  const updated_at = new Date().toISOString();
   await supabase
     .from("historias")
     .update({
@@ -135,7 +152,8 @@ export async function recomputeHistoria(
       article_count,
       medio_count,
       importancia,
-      updated_at: new Date().toISOString(),
+      updated_at,
     })
     .eq("id", historiaId);
+  return updated_at;
 }

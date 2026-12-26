@@ -95,6 +95,7 @@ export default async function FeedPage({ searchParams }: PageProps) {
           </h1>
           <p className="mt-3 max-w-2xl text-pretty text-base leading-relaxed text-fg-muted">
             <Link
+              prefetch={false}
               href="/login"
               className="font-semibold text-accent-text underline decoration-accent/40 underline-offset-2 hover:text-fg"
             >
@@ -128,7 +129,7 @@ export default async function FeedPage({ searchParams }: PageProps) {
         <p className="mt-6 rounded-2xl border border-border bg-surface p-8 text-center text-fg-muted">
           No hay historias agrupadas aún para estos medios. Espera a la ingesta
           o añade más medios en{" "}
-          <Link href="/medios" className="text-accent-text underline decoration-accent/40 underline-offset-2 hover:text-fg">
+          <Link prefetch={false} href="/medios" className="text-accent-text underline decoration-accent/40 underline-offset-2 hover:text-fg">
             el catálogo
           </Link>
           .
@@ -211,7 +212,7 @@ export default async function FeedPage({ searchParams }: PageProps) {
     );
   }
 
-  const rows = (historias ?? []) as HistoriaRow[];
+  const rows = (historias ?? []) as unknown as HistoriaRow[];
   const hasMore = rows.length === HISTORIAS_PAGE_SIZE;
 
   const ids = rows.map((r) => r.id);
@@ -264,6 +265,7 @@ export default async function FeedPage({ searchParams }: PageProps) {
           : `Historias donde interviene al menos uno de tus medios (${feedSlugs.length} en la cookie de este navegador). `}
         {feedSource === "cookie" ? (
           <Link
+            prefetch={false}
             href="/login"
             className="font-semibold text-accent-text underline decoration-accent/40 underline-offset-2 hover:text-fg"
           >
@@ -362,6 +364,7 @@ function FeedHeader({
         ) : null}
       </div>
       <Link
+        prefetch={false}
         href="/"
         className="inline-flex min-h-[44px] shrink-0 items-center text-sm font-semibold text-accent-text decoration-accent/40 underline-offset-2 hover:underline sm:min-h-0"
       >

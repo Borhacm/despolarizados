@@ -35,6 +35,7 @@ export function MedioCard({ m }: { m: Medio }) {
 
   return (
     <Link
+      prefetch={false}
       href={`/medios/${m.slug}`}
       className={`group flex h-full flex-col overflow-hidden rounded-2xl border border-border/90 bg-surface shadow-sm no-underline outline-none transition focus-visible:ring-2 focus-visible:ring-focus/70 focus-visible:ring-offset-2 ${cardHover}`}
     >

@@ -1,7 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { CoverageMix } from "@/lib/coverage-mix";
 import { fetchCoverageMixByHistoriaIds } from "@/lib/coverage-mix";
-import type { HistoriaRow } from "@/lib/types";
+import { HISTORIA_COLUMNS, type HistoriaRow } from "@/lib/types";
 
 /** Un lado «apenas cubre» la historia si no pasa de este % de los medios. */
 const MISSING_MAX_PCT = 10;
@@ -29,7 +29,7 @@ export async function fetchBlindspotHistorias(
   const since = new Date(Date.now() - WINDOW_DAYS * 86400000).toISOString();
   const { data, error } = await supabase
     .from("historias")
-    .select("*")
+    .select(HISTORIA_COLUMNS)
     .gte("medio_count", MIN_MEDIOS)
     .gte("ultima_pub", since)
     .order("importancia", { ascending: false })

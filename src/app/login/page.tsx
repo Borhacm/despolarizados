@@ -25,6 +25,7 @@ export default function LoginPage() {
       </div>
       <p className="mt-6 text-center text-sm">
         <Link
+          prefetch={false}
           href="/feed"
           className="font-semibold text-accent-text hover:underline"
         >

@@ -146,6 +146,7 @@ export function StoryCard({
     <div className="flex min-h-[1.25rem] w-full min-w-0 items-center justify-between gap-2 text-xs text-fg-muted">
       <div className="min-w-0 shrink">
         <Link
+          prefetch={false}
           {...evProps}
           href={href}
           className="block min-w-0 hover:text-accent-text"
@@ -224,12 +225,13 @@ export function StoryCard({
 
   const inner = isSplit ? (
     <>
-      <Link {...evProps} href={href} className={splitLeftColClass}>
+      <Link prefetch={false} {...evProps} href={href} className={splitLeftColClass}>
         {mediaBlock}
       </Link>
       <div className={bodySplit}>
         {dateRow}
         <Link
+          prefetch={false}
           {...evProps}
           href={href}
           className={
@@ -245,13 +247,14 @@ export function StoryCard({
   ) : (
     <>
       {coverUrl ? (
-        <Link {...evProps} href={href} className="block">
+        <Link prefetch={false} {...evProps} href={href} className="block">
           {mediaBlock}
         </Link>
       ) : null}
       <div className={bodyStack}>
         {dateRow}
         <Link
+          prefetch={false}
           {...evProps}
           href={href}
           className={

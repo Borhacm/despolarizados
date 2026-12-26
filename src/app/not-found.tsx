@@ -13,10 +13,10 @@ export default function NotFound() {
         Puede que la historia se haya fusionado con otra o que el enlace esté mal copiado.
       </p>
       <div className="mt-8 flex flex-wrap gap-3">
-        <Link href="/" className="rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-accent-fg hover:bg-accent-hover">
+        <Link prefetch={false} href="/" className="rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-accent-fg hover:bg-accent-hover">
           Ver las historias de hoy
         </Link>
-        <Link href="/medios" className="rounded-xl border border-border-strong px-4 py-2.5 text-sm font-semibold text-fg hover:bg-surface-hover">
+        <Link prefetch={false} href="/medios" className="rounded-xl border border-border-strong px-4 py-2.5 text-sm font-semibold text-fg hover:bg-surface-hover">
           Ver los medios
         </Link>
       </div>

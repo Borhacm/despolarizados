@@ -96,6 +96,7 @@ function NavAuth() {
 
   return (
     <Link
+      prefetch={false}
       href="/login"
       className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg p-2 text-fg-muted transition hover:bg-surface-hover hover:text-fg sm:min-h-0 sm:min-w-0"
       aria-label="Iniciar sesión"
@@ -145,6 +146,7 @@ export function Nav() {
       <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-6">
         <div className="flex min-w-0 items-center justify-between gap-3">
           <Link
+            prefetch={false}
             href="/"
             className="group flex min-w-0 items-center gap-2.5 sm:gap-3.5"
           >
@@ -208,6 +210,7 @@ function NavLink({
 }) {
   return (
     <Link
+      prefetch={false}
       href={href}
       className={
         active
